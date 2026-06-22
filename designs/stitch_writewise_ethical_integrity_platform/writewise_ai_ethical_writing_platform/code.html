@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteWise AI | Elevate Your Writing with Integrity</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#79757f",
+                    "warning-ochre": "#FFB86C",
+                    "inverse-surface": "#2e3132",
+                    "primary-fixed-dim": "#cabff8",
+                    "on-primary-fixed-variant": "#484070",
+                    "surface-container": "#edeeef",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed": "#e6deff",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-bright": "#f8f9fa",
+                    "academic-white": "#FFFFFF",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#49339e",
+                    "on-surface-variant": "#48454e",
+                    "error-container": "#ffdad6",
+                    "primary": "#130939",
+                    "integrity-blue": "#E0E7FF",
+                    "primary-fixed": "#e6deff",
+                    "on-tertiary-container": "#36a071",
+                    "on-primary-fixed": "#1c1442",
+                    "primary-container": "#28204e",
+                    "on-primary-container": "#9187bc",
+                    "secondary-fixed-dim": "#cabeff",
+                    "surface": "#f8f9fa",
+                    "background": "#f8f9fa",
+                    "surface-tint": "#605889",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#f0f1f2",
+                    "success-sage": "#66CC99",
+                    "tertiary": "#00170b",
+                    "surface-container-low": "#f3f4f5",
+                    "on-surface": "#191c1d",
+                    "tertiary-container": "#002e1b",
+                    "tertiary-fixed-dim": "#74daa6",
+                    "tertiary-fixed": "#90f7c1",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#1d0061",
+                    "secondary": "#614db7",
+                    "inverse-primary": "#cabff8",
+                    "on-secondary-container": "#371d8b",
+                    "on-background": "#191c1d",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#002112",
+                    "on-tertiary": "#ffffff",
+                    "charcoal": "#374151",
+                    "outline-variant": "#c9c4d0",
+                    "on-tertiary-fixed-variant": "#005234",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#a28efd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sidebar-width": "320px",
+                    "gutter": "24px",
+                    "margin-desktop": "40px",
+                    "margin-mobile": "16px",
+                    "max-content-width": "1280px",
+                    "baseline": "4px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["\"Source Serif 4\""],
+                    "editor-text": ["\"Source Serif 4\""],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "editor-text": ["17px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #FFFFFF; /* academic-white fallback */
+            color: #191c1d;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .bento-item {
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+        .bento-item:hover {
+            border-color: #130939;
+        }
+        .hero-pattern {
+            background-image: radial-gradient(#130939 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-integrity-blue selection:text-primary">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-margin-desktop bg-academic-white border-b border-outline-variant h-20">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-primary">WriteWise AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-headline-sm text-headline-sm text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Editor</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Reports</a>
+<a class="font-headline-sm text-headline-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-48" placeholder="Search resources..." type="text"/>
+</div>
+<button class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-surface-variant rounded-full transition-colors" data-icon="notifications">notifications</button>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-headline-sm text-headline-sm hover:opacity-90 active:scale-95 transition-all">New Document</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[870px] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+<div class="absolute inset-0 hero-pattern -z-10"></div>
+<div class="max-w-[900px] space-y-8">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-integrity-blue text-primary font-label-caps text-label-caps border border-primary/10">
+<span class="material-symbols-outlined text-[14px] mr-2" data-icon="verified">verified</span>
+                    The Ethical Choice for Scholarly Writing
+                </div>
+<h1 class="font-headline-lg text-headline-lg md:text-6xl text-primary leading-tight">
+                    Elevate Your Writing <br/><span class="text-secondary italic font-body-lg">with Integrity</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Advanced AI-powered refinement that respects your voice. We don't just "generate" content; we enhance human insight with probabilistic risk analysis and strict citation rigor.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+<button class="w-full sm:w-auto bg-primary text-white px-10 py-4 rounded-full font-headline-sm text-headline-sm hover:scale-[1.02] transition-transform shadow-xl shadow-primary/10">
+                        Start Writing
+                    </button>
+<button class="w-full sm:w-auto border border-outline px-10 py-4 rounded-full font-headline-sm text-headline-sm hover:bg-surface-container-low transition-colors">
+                        Check Originality
+                    </button>
+</div>
+</div>
+<!-- Abstract Visualization -->
+<div class="mt-16 w-full max-w-5xl mx-auto rounded-2xl overflow-hidden border border-outline-variant bg-academic-white shadow-2xl relative">
+<div class="h-12 bg-surface-container-low border-b border-outline-variant flex items-center px-4 gap-2">
+<div class="w-3 h-3 rounded-full bg-error/20"></div>
+<div class="w-3 h-3 rounded-full bg-warning-ochre/20"></div>
+<div class="w-3 h-3 rounded-full bg-success-sage/20"></div>
+<div class="ml-auto flex gap-4">
+<div class="w-24 h-2 bg-surface-variant rounded-full"></div>
+<div class="w-16 h-2 bg-surface-variant rounded-full"></div>
+</div>
+</div>
+<div class="p-8 bento-grid">
+<div class="col-span-12 lg:col-span-8 space-y-4">
+<div class="h-4 w-3/4 bg-surface-container rounded"></div>
+<div class="h-4 w-full bg-surface-container rounded"></div>
+<div class="h-4 w-5/6 bg-surface-container rounded"></div>
+<div class="h-4 w-full bg-surface-container rounded"></div>
+<div class="h-4 w-2/3 bg-surface-container-low rounded"></div>
+</div>
+<div class="col-span-12 lg:col-span-4 bg-integrity-blue/30 p-4 rounded-xl border border-primary/5">
+<div class="font-label-caps text-label-caps text-primary mb-4 uppercase">AI Integrity Scan</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-body-sm font-body-sm">Originality Score</span>
+<span class="text-body-sm font-bold text-success-sage">98.2%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-success-sage w-[98%]"></div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="text-body-sm font-body-sm">Probabilistic AI Risk</span>
+<span class="text-body-sm font-bold text-warning-ochre">Low</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-16 bg-surface-container-lowest border-y border-outline-variant">
+<div class="max-w-max-content-width mx-auto px-margin-desktop">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant text-center uppercase tracking-widest mb-12">Trusted by Researchers and Professionals</h2>
+<div class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-50 grayscale hover:grayscale-0 transition-all">
+<div class="font-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="school">school</span> ACADEMIA.EDU
+                    </div>
+<div class="font-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="science">science</span> NAT-RESEARCH
+                    </div>
+<div class="font-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span> OXFORD PRESS
+                    </div>
+<div class="font-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span> ETHICS BOARD
+                    </div>
+</div>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="py-24 px-margin-desktop max-w-max-content-width mx-auto">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Precision-Engineered Writing Suite</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Tools designed for the modern scholar, where clarity meets uncompromising ethical standards.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Pillar 1 -->
+<div class="bento-item p-8 rounded-xl bg-academic-white flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-integrity-blue flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Writing Improvement</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Powered by OpenAI's latest models to refine grammar, tone, and flow without losing your unique perspective.</p>
+<div class="mt-auto">
+<a class="text-primary font-label-caps text-label-caps flex items-center hover:gap-2 transition-all" href="#">
+                            LEARN MORE <span class="material-symbols-outlined text-[16px] ml-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Pillar 2 -->
+<div class="bento-item p-8 rounded-xl bg-academic-white flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-integrity-blue flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Plagiarism Detection</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Deep scanning via Copyleaks to ensure every sentence is original and properly attributed across billions of pages.</p>
+<div class="mt-auto">
+<a class="text-primary font-label-caps text-label-caps flex items-center hover:gap-2 transition-all" href="#">
+                            LEARN MORE <span class="material-symbols-outlined text-[16px] ml-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Pillar 3 -->
+<div class="bento-item p-8 rounded-xl bg-academic-white flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-integrity-blue flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">AI Risk Analysis</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Probabilistic assessment tools that flag AI-heavy passages to maintain the human-first integrity of your work.</p>
+<div class="mt-auto">
+<a class="text-primary font-label-caps text-label-caps flex items-center hover:gap-2 transition-all" href="#">
+                            LEARN MORE <span class="material-symbols-outlined text-[16px] ml-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Pillar 4 -->
+<div class="bento-item p-8 rounded-xl bg-academic-white flex flex-col h-full">
+<div class="w-12 h-12 rounded-lg bg-integrity-blue flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined" data-icon="format_quote">format_quote</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-3">Citation Support</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Automated APA, MLA, and Chicago formatting with cross-reference validation for rigorous scholarly output.</p>
+<div class="mt-auto">
+<a class="text-primary font-label-caps text-label-caps flex items-center hover:gap-2 transition-all" href="#">
+                            LEARN MORE <span class="material-symbols-outlined text-[16px] ml-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Responsible AI Mission -->
+<section class="py-24 bg-primary text-academic-white relative overflow-hidden">
+
+<div class="max-w-max-content-width mx-auto px-margin-desktop relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<h2 class="font-headline-lg text-headline-lg">Our Stance on Responsible AI</h2>
+<div class="space-y-6 font-body-lg text-body-lg opacity-90">
+<p>We believe AI should be a mirror for human thought, not a replacement for it. WriteWise AI is built on the foundation of "Assistance, not Autonomy."</p>
+<p>Unlike other platforms, we actively discourage "detection bypassing." Instead, we provide the transparency you need to refine your own voice and maintain absolute scholarly integrity.</p>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-success-sage" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Transparent probabilistic scoring models.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-success-sage" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Human-in-the-loop refinement workflows.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-success-sage" data-icon="check_circle">check_circle</span>
+<span class="font-body-md">Refusal to use 'stealth' or 'humanizer' technology.</span>
+</li>
+</ul>
+<button class="bg-academic-white text-primary px-8 py-3 rounded font-label-caps text-label-caps hover:bg-integrity-blue transition-colors">READ OUR CHARTER</button>
+</div>
+<div class="relative group">
+<div class="aspect-square bg-white/5 rounded-2xl p-8 backdrop-blur-sm border border-white/10">
+<img class="w-full h-full object-cover rounded-xl grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A minimalist and high-end digital art piece showing a beam of pure white light passing through a glass prism, splitting into a spectrum of soft, muted colors. The aesthetic is clean, academic, and editorial, featuring high-key lighting and a professional scholarly vibe. Minimalist dark navy backgrounds contrast with the light-filled prism, emphasizing clarity and transparency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB0fmD5oW_raDbu2ka6sxcGb7TuKJ8U9irb_aHQSk8SlC-gwj-A6jn6E27oWgRzwq_DaPMA7mEP6brUA23YbzS2URMDVgHR-QucVHq809CmrBUhe4V3HIKX7X5qU2DbyZR6BtiMNAz8F_HnJHobjzpAn7vtV5WQTpxhsaOHNPkzhhK6pYSGykfQi3d2Vkg3NyLbhri-3sciK9lQewd8YyXc8ZysKkF-kbntcDaPgi9vYIi9FByvNHDfk4KTJeodwefipkwOXALH7A"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-secondary-container p-6 rounded-xl text-primary shadow-2xl max-w-[200px]">
+<span class="font-label-caps text-label-caps block mb-2 opacity-70">INTEGRITY QUOTA</span>
+<span class="font-headline-md text-headline-md block">100%</span>
+<p class="text-xs font-body-sm">Traceable data paths for every edit.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Preview -->
+<section class="py-24 px-margin-desktop max-w-max-content-width mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Scholarly Plans for Every Need</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Choose a plan that matches your research volume and ethical requirements.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Free -->
+<div class="border border-outline-variant p-10 rounded-2xl flex flex-col hover:shadow-xl transition-shadow">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">LITE</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Free</h3>
+<div class="text-4xl font-bold text-primary mb-8">$0 <span class="text-sm font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> 1,000 words / month</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> Basic AI Refinement</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> Standard Citations</li>
+</ul>
+<button class="w-full border border-primary text-primary py-3 rounded font-headline-sm hover:bg-integrity-blue transition-colors">Start for Free</button>
+</div>
+<!-- Pro -->
+<div class="border-2 border-primary p-10 rounded-2xl flex flex-col relative bg-academic-white shadow-2xl">
+<div class="absolute top-0 right-10 -translate-y-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Most Popular</div>
+<span class="font-label-caps text-label-caps text-secondary mb-2 uppercase">SCHOLAR</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Pro</h3>
+<div class="text-4xl font-bold text-primary mb-8">$19 <span class="text-sm font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-body-sm font-bold"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="check">check</span> 50,000 words / month</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="check">check</span> Probabilistic Risk Analysis</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="check">check</span> Copyleaks Integration</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-primary" data-icon="check">check</span> Priority AI Models</li>
+</ul>
+<button class="w-full bg-primary text-white py-3 rounded font-headline-sm hover:opacity-90 transition-opacity">Get Started</button>
+</div>
+<!-- Enterprise -->
+<div class="border border-outline-variant p-10 rounded-2xl flex flex-col hover:shadow-xl transition-shadow">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2 uppercase">INSTITUTION</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-6">Enterprise</h3>
+<div class="text-4xl font-bold text-primary mb-8">Custom</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> Unlimited words</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> API Access &amp; Documentation</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> Single Sign-On (SSO)</li>
+<li class="flex items-center gap-2 text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="check">check</span> Dedicated Success Manager</li>
+</ul>
+<button class="w-full border border-primary text-primary py-3 rounded font-headline-sm hover:bg-integrity-blue transition-colors">Contact Sales</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-16 px-margin-desktop bg-academic-white border-t border-outline-variant">
+<div class="max-w-max-content-width mx-auto flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+<div class="max-w-xs">
+<span class="font-label-caps text-label-caps font-bold text-primary block mb-6 uppercase">WriteWise AI</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Defining the future of scholarly integrity through ethical AI assistance and radical transparency.</p>
+</div>
+<div class="grid grid-cols-2 gap-12 md:gap-24">
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">PLATFORM</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Ethical AI Charter</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">API Documentation</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Feature Roadmap</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-label-caps text-primary">LEGAL</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Ethics Guidelines</a>
+</div>
+</div>
+</div>
+<div class="max-w-max-content-width mx-auto pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 WriteWise AI. Scholarly Integrity &amp; Ethical Transparency.</p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="language">language</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="mail">mail</span></a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for button hover effects
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('opacity-80', 'scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('opacity-80', 'scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('opacity-80', 'scale-95');
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.bento-item, .grid > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
