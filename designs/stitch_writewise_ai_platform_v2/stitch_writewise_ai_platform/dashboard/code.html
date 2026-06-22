@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteWise AI | Main Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .tonal-layer-1 {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+        }
+        .tonal-layer-2 {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FAFB;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#0f2a90",
+                      "on-background": "#1a1b21",
+                      "surface-dim": "#dad9e2",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#00722f",
+                      "primary-fixed-dim": "#b9c3ff",
+                      "on-primary-fixed-variant": "#263da0",
+                      "inverse-surface": "#2f3037",
+                      "on-primary-fixed": "#001258",
+                      "on-primary-container": "#afbbff",
+                      "outline-variant": "#c5c5d4",
+                      "tertiary-container": "#833600",
+                      "inverse-primary": "#b9c3ff",
+                      "secondary-fixed-dim": "#6ddd81",
+                      "surface-tint": "#4156b9",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e3e1ea",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "tertiary": "#5f2500",
+                      "surface-container-low": "#f4f2fc",
+                      "surface-container-high": "#e9e7f0",
+                      "primary-container": "#2e44a7",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#454652",
+                      "on-tertiary-fixed-variant": "#793100",
+                      "surface-container": "#efedf6",
+                      "background": "#fbf8ff",
+                      "secondary-container": "#86f898",
+                      "on-secondary-fixed": "#002108",
+                      "on-tertiary-container": "#ffab7f",
+                      "error": "#ba1a1a",
+                      "secondary": "#006e2c",
+                      "outline": "#757684",
+                      "on-tertiary-fixed": "#341100",
+                      "surface": "#fbf8ff",
+                      "primary-fixed": "#dee1ff",
+                      "surface-bright": "#fbf8ff",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "on-secondary-fixed-variant": "#005320",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f1eff9",
+                      "tertiary-fixed": "#ffdbcb",
+                      "secondary-fixed": "#89fa9b",
+                      "on-surface": "#1a1b21",
+                      "surface-variant": "#e3e1ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "panel-width": "360px",
+                      "base": "4px",
+                      "sidebar-width": "280px",
+                      "container-max": "1440px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "title-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 z-40 bg-surface-container-low border-r border-outline-variant w-sidebar-width shadow-sm">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h1 class="font-title-md text-title-md font-extrabold text-primary">WriteWise AI</h1>
+</div>
+<p class="text-on-surface-variant font-label-md text-label-md">Empathetic Expert</p>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined">add_circle</span>
+                New Document
+            </button>
+</div>
+<nav class="flex-grow space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">My Documents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">AI Analysis</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">content_paste_search</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">equalizer</span>
+<span class="font-label-md text-label-md">Usage</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width min-h-screen p-8 lg:p-12 max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-2">Welcome back, Dr. Aris</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Your workspace is ready. You have 3 documents awaiting final review and 12 reports generated this week.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface border border-outline-variant text-primary font-label-md text-label-md px-6 py-3 rounded-lg hover:bg-surface-container-low transition-all">
+                    View Reports
+                </button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg flex items-center gap-2 hover:shadow-lg transition-all">
+<span class="material-symbols-outlined">science</span>
+                    New Analysis
+                </button>
+</div>
+</header>
+<!-- Animated Background Detail (Subtle) -->
+<div class="relative w-full h-2 overflow-hidden rounded-full mb-12 bg-surface-container">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 animate-[gradient_3s_infinite] w-[200%]"></div>
+</div>
+<!-- Summary Cards Bento Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<!-- Words Checked -->
+<div class="tonal-layer-1 p-6 rounded-xl flex flex-col justify-between hover:border-primary transition-colors cursor-default group">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">article</span>
+</div>
+<span class="text-secondary font-label-sm text-label-sm bg-secondary-container px-2 py-1 rounded-full">+12%</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1">Words checked</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">142.8k</p>
+</div>
+</div>
+<!-- Plagiarism Scans -->
+<div class="tonal-layer-1 p-6 rounded-xl flex flex-col justify-between hover:border-primary transition-colors cursor-default">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm">This month</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1">Plagiarism scans</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">84</p>
+</div>
+</div>
+<!-- AI-risk Scans -->
+<div class="tonal-layer-1 p-6 rounded-xl flex flex-col justify-between hover:border-primary transition-colors cursor-default">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<span class="text-error font-label-sm text-label-sm bg-error-container px-2 py-1 rounded-full">High activity</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1">AI-risk scans</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">216</p>
+</div>
+</div>
+<!-- Reports Exported -->
+<div class="tonal-layer-1 p-6 rounded-xl flex flex-col justify-between hover:border-primary transition-colors cursor-default">
+<div class="flex items-center justify-between mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined">ios_share</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm">Total</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant mb-1">Reports exported</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">32</p>
+</div>
+</div>
+</section>
+<!-- Main Workspace Area -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Recent Documents Table -->
+<div class="xl:col-span-2 tonal-layer-1 rounded-xl overflow-hidden flex flex-col">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-title-md text-title-md">Recent Documents</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Title</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Last Analysed</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Score</th>
+<th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-body-md text-body-md font-medium">Neural_Ethics_Review_V2.docx</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Improved</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm text-body-sm">2 hours ago</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full border-2 border-secondary flex items-center justify-center text-[10px] font-bold text-secondary">94</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">P: 2%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-body-md text-body-md font-medium">Quantum_Computing_Intro.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">Analysed</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm text-body-sm">Yesterday</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full border-2 border-primary flex items-center justify-center text-[10px] font-bold text-primary">78</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI: 12%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-body-md text-body-md font-medium">History_of_Architecture_Final.txt</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm">Draft</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm text-body-sm">3 days ago</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full border-2 border-outline flex items-center justify-center text-[10px] font-bold text-outline">--</div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+<span class="font-body-md text-body-md font-medium">Case_Study_Tesla_2024.docx</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">High Risk</span>
+</td>
+<td class="px-6 py-4 text-on-surface-variant font-body-sm text-body-sm">May 12, 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full border-2 border-error flex items-center justify-center text-[10px] font-bold text-error">42</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">AI: 68%</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Contextual Insights / Score Gauges Side Panel -->
+<div class="flex flex-col gap-6">
+<!-- Usage Gauge Card -->
+<div class="tonal-layer-1 p-6 rounded-xl flex flex-col gap-4">
+<h3 class="font-title-md text-title-md">Usage Overview</h3>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between font-label-md text-label-md">
+<span>Monthly Tokens</span>
+<span>85%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%] rounded-full"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">12,500 / 15,000 words remaining</p>
+</div>
+<button class="w-full mt-2 py-3 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary/5 transition-all">
+                        Upgrade Plan
+                    </button>
+</div>
+<!-- Academic Integrity Insight -->
+<div class="tonal-layer-1 p-6 rounded-xl border-l-4 border-l-secondary">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 shrink-0 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-on-surface mb-1">Integrity Score Peak</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Your writing consistency has improved by 24% this month. The AI detection risk across your last 5 documents remains below 5%.</p>
+</div>
+</div>
+</div>
+<!-- Quick Help / Onboarding Detail -->
+<div class="relative rounded-xl overflow-hidden aspect-[4/3] group">
+<div class="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-110" data-alt="A macro photograph of a high-end, minimalist desk setup featuring a sleek laptop, a leather-bound notebook, and a premium fountain pen. The lighting is soft and golden, creating a warm, focused academic atmosphere. The background is a blurred library with wooden shelves, suggesting deep research and intellectual growth." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATJcnUf9AwnGrzrDzGHNDIEMphQHHqSb9jYk-J4eusI0K_nQo_yCW0vSrYBPAA9JuimRViDIgovPRamXAHF7OLVH6elgpcoWiQFu8KIvFqN7IRWSVT28eKSfS-gnTC69r_KoHSrsxadgb3XgmIDxyn-uZre4eCtx4UbaACCUTigzPyKJA6p9sSG-viaf75r-Ur8ZZm9nERbd8uFP3nay37oSgmeyquOU4rIFfxVpI_VAiIO_1DNS-hcMLrvB9XX31oAPTW91LmQAw3')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent z-10"></div>
+<div class="absolute bottom-0 left-0 p-6 z-20 text-on-primary">
+<h4 class="font-title-md text-title-md mb-2">Mastering AI Detection</h4>
+<p class="font-body-sm text-body-sm opacity-90 mb-4">Learn how to maintain your unique voice while using AI assistance.</p>
+<button class="flex items-center gap-2 font-label-md text-label-md bg-white/20 backdrop-blur px-4 py-2 rounded-lg hover:bg-white/30 transition-all">
+                            Read Guide <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="ml-sidebar-width w-[calc(100%-280px)] py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-highest border-t border-outline-variant">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">WriteWise AI</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 WriteWise AI. Academic Integrity Guaranteed.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">Ethical AI Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-colors" href="#">Contact</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for table rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Future expansion: Navigate to document detail
+                console.log('Navigating to document...');
+            });
+        });
+
+        // Simple animation logic for the usage bar on load
+        window.addEventListener('DOMContentLoaded', () => {
+            const usageBar = document.querySelector('.bg-primary.w-\\[85\\%\\]');
+            if (usageBar) {
+                usageBar.style.width = '0%';
+                setTimeout(() => {
+                    usageBar.style.transition = 'width 1.5s cubic-bezier(0.65, 0, 0.35, 1)';
+                    usageBar.style.width = '85%';
+                }, 100);
+            }
+        });
+    </script>
+<style>
+        @keyframes gradient {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+    </style>
+</body></html>

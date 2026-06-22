@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteWise AI | Document Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#0f2a90",
+                    "on-background": "#1a1b21",
+                    "surface-dim": "#dad9e2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#b9c3ff",
+                    "on-primary-fixed-variant": "#263da0",
+                    "inverse-surface": "#2f3037",
+                    "on-primary-fixed": "#001258",
+                    "on-primary-container": "#afbbff",
+                    "outline-variant": "#c5c5d4",
+                    "tertiary-container": "#833600",
+                    "inverse-primary": "#b9c3ff",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-tint": "#4156b9",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1ea",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#5f2500",
+                    "surface-container-low": "#f4f2fc",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-container": "#2e44a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "surface-container": "#efedf6",
+                    "background": "#fbf8ff",
+                    "secondary-container": "#86f898",
+                    "on-secondary-fixed": "#002108",
+                    "on-tertiary-container": "#ffab7f",
+                    "error": "#ba1a1a",
+                    "secondary": "#006e2c",
+                    "outline": "#757684",
+                    "on-tertiary-fixed": "#341100",
+                    "surface": "#fbf8ff",
+                    "primary-fixed": "#dee1ff",
+                    "surface-bright": "#fbf8ff",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1eff9",
+                    "tertiary-fixed": "#ffdbcb",
+                    "secondary-fixed": "#89fa9b",
+                    "on-surface": "#1a1b21",
+                    "surface-variant": "#e3e1ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "panel-width": "360px",
+                    "base": "4px",
+                    "sidebar-width": "280px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .gauge-svg { transform: rotate(-90deg); }
+        .editor-textarea:focus { outline: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- Side Navigation Bar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 z-40 bg-surface-container-low border-r border-outline-variant w-sidebar-width transition-all duration-200 ease-in-out">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<h1 class="font-title-md text-title-md font-extrabold text-primary">WriteWise AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline">Empathetic Expert</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md font-bold">My Documents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">AI Analysis</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">content_paste_search</span>
+<span class="font-label-md text-label-md">Plagiarism Check</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant mx-4">
+<button class="w-full bg-primary text-on-primary py-3 px-4 rounded-xl font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-all mb-4">
+<span class="material-symbols-outlined">add</span>
+                New Document
+            </button>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-2 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-sidebar-width h-screen flex flex-col relative overflow-hidden">
+<!-- Top Bar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">description</span>
+<input class="bg-transparent border-none focus:ring-0 font-title-md text-title-md font-bold text-on-surface w-64 p-0" type="text" value="Untitled Academic Essay"/>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded text-label-sm text-outline border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span>
+                    Saved
+                </div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-primary font-label-md hover:bg-primary/5 rounded-lg transition-all">
+<span class="material-symbols-outlined">save</span>
+                    Save
+                </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined">ios_share</span>
+                    Export Report
+                </button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-outline-variant hover:border-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a user with a clean, minimalist background, lit by soft natural light. The user is wearing modern professional attire. High quality, sharp focus, academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBttKR20Q6rO23hEm2SUKkrWLP2LhVZ7xpMTvdUXg5XHjenGD8RXN0W4B0Bju6APLT5Xqgn6rDaM8BnUtDaVmcAlucHzqeDAwIMxiIhe60qny15H8Dkk7pQb3s1L-yQaHtOpyH0R5oo9ZFePlgroVetscrOmdRpSm8cw1p7RsVe_NTVWCgk-qnuktZaDkq4ri_RraDN2kzij1U371-DsZ6AVbjN_PJeJMOm-0ZBsFNCo8ISH9wQQqnPkjyRXnWDfGdGAaiNtf2BQuWl"/>
+</button>
+</div>
+</header>
+<!-- Page Layout -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Editor Pane (Left) -->
+<div class="flex-1 flex flex-col bg-surface overflow-y-auto px-margin-desktop py-8 hide-scrollbar">
+<div class="max-w-4xl mx-auto w-full flex flex-col gap-8">
+<!-- Editor Header Controls -->
+<div class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<label class="font-label-sm text-on-surface-variant">Tone:</label>
+<select class="bg-white border border-outline-variant rounded-md text-label-md py-1 px-3 focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Academic</option>
+<option>Professional</option>
+<option>Creative</option>
+<option>Conversational</option>
+</select>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-4 text-label-sm text-on-surface-variant">
+<span><strong>1,240</strong> Words</span>
+<span><strong>8,120</strong> Chars</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 6 min read</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant"><span class="material-symbols-outlined">undo</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg text-on-surface-variant"><span class="material-symbols-outlined">redo</span></button>
+</div>
+</div>
+<!-- Main Canvas -->
+<div class="relative bg-white border border-outline-variant rounded-xl p-10 min-h-[800px] shadow-sm transition-all focus-within:ring-2 focus-within:ring-primary/20">
+<textarea class="editor-textarea w-full h-full min-h-[700px] text-body-lg font-body-lg resize-none text-on-surface leading-relaxed border-none focus:ring-0 placeholder-outline-variant" placeholder="Paste your essay or research paper here to begin the WriteWise analysis..."></textarea>
+</div>
+<!-- Quick Action Bar -->
+<div class="flex flex-wrap gap-3 mb-12">
+<button class="flex items-center gap-2 px-4 py-3 bg-secondary-container text-on-secondary-container font-label-md rounded-xl hover:shadow-md transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_fix_high</span>
+                            Improve Writing
+                        </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-primary-container text-on-primary-container font-label-md rounded-xl hover:shadow-md transition-all">
+<span class="material-symbols-outlined">find_in_page</span>
+                            Check Plagiarism
+                        </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface font-label-md rounded-xl border border-outline-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">bolt</span>
+                            Check AI Risk
+                        </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface font-label-md rounded-xl border border-outline-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">menu_book</span>
+                            Check Readability
+                        </button>
+<button class="flex items-center gap-2 px-4 py-3 bg-surface-container-highest text-on-surface font-label-md rounded-xl border border-outline-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">format_quote</span>
+                            Citation Suggestions
+                        </button>
+</div>
+</div>
+</div>
+<!-- Analysis Sidebar (Right) -->
+<aside class="w-panel-width border-l border-outline-variant bg-surface-container-lowest overflow-y-auto hide-scrollbar p-6">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-title-md text-title-md font-bold text-primary">Insight Hub</h2>
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Live Analysis</span>
+</div>
+<div class="space-y-4">
+<!-- Writing Quality Card -->
+<div class="bg-white border border-outline-variant rounded-2xl p-4 shadow-sm hover:border-primary transition-all group border-l-4 border-l-primary">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 relative flex items-center justify-center">
+<svg class="gauge-svg w-12 h-12">
+<circle cx="24" cy="24" fill="none" r="20" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="24" cy="24" fill="none" r="20" stroke="#0f2a90" stroke-dasharray="125.6" stroke-dashoffset="25.1" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-sm font-bold text-primary">80</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md font-bold">Writing Quality</h3>
+<span class="text-[10px] font-bold text-secondary uppercase">High Impact</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">info</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Strong structural coherence with minor passive voice instances in the introduction.</p>
+</div>
+<!-- Plagiarism Card -->
+<div class="bg-white border border-outline-variant rounded-2xl p-4 shadow-sm hover:border-primary transition-all group border-l-4 border-l-on-secondary-container">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 relative flex items-center justify-center">
+<svg class="gauge-svg w-12 h-12">
+<circle cx="24" cy="24" fill="none" r="20" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="24" cy="24" fill="none" r="20" stroke="#00722f" stroke-dasharray="125.6" stroke-dashoffset="110" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-sm font-bold text-on-secondary-container">12</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md font-bold">Plagiarism</h3>
+<span class="text-[10px] font-bold text-secondary uppercase">Low Risk</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">check_circle</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Most content is original. Found 2 matches in peer-reviewed journals (properly cited).</p>
+</div>
+<!-- AI-Risk Card -->
+<div class="bg-white border border-outline-variant rounded-2xl p-4 shadow-sm hover:border-primary transition-all group border-l-4 border-l-tertiary-container">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 relative flex items-center justify-center">
+<svg class="gauge-svg w-12 h-12">
+<circle cx="24" cy="24" fill="none" r="20" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="24" cy="24" fill="none" r="20" stroke="#833600" stroke-dasharray="125.6" stroke-dashoffset="70" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-sm font-bold text-tertiary-container">45</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md font-bold">AI Risk</h3>
+<span class="text-[10px] font-bold text-tertiary-container uppercase">Medium Risk</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">warning</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">The 'Methodology' section shows high perplexity markers common in LLM outputs.</p>
+</div>
+<!-- Readability Card -->
+<div class="bg-white border border-outline-variant rounded-2xl p-4 shadow-sm hover:border-primary transition-all group border-l-4 border-l-primary">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 relative flex items-center justify-center">
+<svg class="gauge-svg w-12 h-12">
+<circle cx="24" cy="24" fill="none" r="20" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="24" cy="24" fill="none" r="20" stroke="#0f2a90" stroke-dasharray="125.6" stroke-dashoffset="35" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-sm font-bold text-primary">72</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md font-bold">Readability</h3>
+<span class="text-[10px] font-bold text-primary uppercase">Expert Level</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">school</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Complex sentence structures identified. Grade 16+ equivalent reading level.</p>
+</div>
+<!-- Citation Health Card -->
+<div class="bg-white border border-outline-variant rounded-2xl p-4 shadow-sm hover:border-primary transition-all group border-l-4 border-l-error">
+<div class="flex items-start justify-between mb-2">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 relative flex items-center justify-center">
+<svg class="gauge-svg w-12 h-12">
+<circle cx="24" cy="24" fill="none" r="20" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="24" cy="24" fill="none" r="20" stroke="#ba1a1a" stroke-dasharray="125.6" stroke-dashoffset="90" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-sm font-bold text-error">28</span>
+</div>
+<div>
+<h3 class="font-label-md text-label-md font-bold">Citation Health</h3>
+<span class="text-[10px] font-bold text-error uppercase">Needs Attention</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-error">error_outline</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">4 bibliography items are missing full DOI information or have formatting errors.</p>
+</div>
+</div>
+<!-- Improvement Tip -->
+<div class="mt-8 bg-primary text-on-primary p-4 rounded-2xl">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<h4 class="font-label-md font-bold">Expert Tip</h4>
+</div>
+<p class="text-body-sm opacity-90 leading-tight">Your abstract is too long. Try summarizing your core finding in 2 sentences to improve overall readability.</p>
+<button class="mt-3 w-full bg-white text-primary font-bold text-label-sm py-2 rounded-lg hover:bg-opacity-90 transition-all">
+                        Apply Suggestion
+                    </button>
+</div>
+</aside>
+</main>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textarea = document.querySelector('.editor-textarea');
+            const saveIndicator = document.querySelector('.saved-indicator');
+            
+            // Auto-resize textarea (simple)
+            textarea.addEventListener('input', () => {
+                // Future expansion: dynamic word count updates
+                console.log('Typing detected...');
+            });
+
+            // Subtle animation for gauge reveal
+            const gauges = document.querySelectorAll('.gauge-svg circle:last-child');
+            gauges.forEach((gauge, index) => {
+                const dashOffset = gauge.getAttribute('stroke-dashoffset');
+                gauge.style.strokeDashoffset = '125.6';
+                setTimeout(() => {
+                    gauge.style.transition = 'stroke-dashoffset 1s ease-out';
+                    gauge.style.strokeDashoffset = dashOffset;
+                }, 200 * index);
+            });
+        });
+    </script>
+</body></html>

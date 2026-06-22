@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Authenticate | WriteWise AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#0f2a90",
+                    "on-background": "#1a1b21",
+                    "surface-dim": "#dad9e2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#b9c3ff",
+                    "on-primary-fixed-variant": "#263da0",
+                    "inverse-surface": "#2f3037",
+                    "on-primary-fixed": "#001258",
+                    "on-primary-container": "#afbbff",
+                    "outline-variant": "#c5c5d4",
+                    "tertiary-container": "#833600",
+                    "inverse-primary": "#b9c3ff",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-tint": "#4156b9",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1ea",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#5f2500",
+                    "surface-container-low": "#f4f2fc",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-container": "#2e44a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "surface-container": "#efedf6",
+                    "background": "#fbf8ff",
+                    "secondary-container": "#86f898",
+                    "on-secondary-fixed": "#002108",
+                    "on-tertiary-container": "#ffab7f",
+                    "error": "#ba1a1a",
+                    "secondary": "#006e2c",
+                    "outline": "#757684",
+                    "on-tertiary-fixed": "#341100",
+                    "surface": "#fbf8ff",
+                    "primary-fixed": "#dee1ff",
+                    "surface-bright": "#fbf8ff",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1eff9",
+                    "tertiary-fixed": "#ffdbcb",
+                    "secondary-fixed": "#89fa9b",
+                    "on-surface": "#1a1b21",
+                    "surface-variant": "#e3e1ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "panel-width": "360px",
+                    "base": "4px",
+                    "sidebar-width": "280px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .auth-card {
+            box-shadow: 0 4px 24px rgba(15, 42, 144, 0.04);
+            border: 1px solid #E5E7EB;
+        }
+        .screen-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hidden-screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        .active-screen {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .floating-label-input:focus-within label {
+            transform: translateY(-20px) scale(0.85);
+            color: #0f2a90;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden min-h-screen flex items-center justify-center">
+<!-- Atmospheric Background Animation -->
+<div class="fixed inset-0 -z-10 overflow-hidden">
+
+<div class="absolute inset-0 bg-gradient-to-tr from-surface via-transparent to-surface-container-low opacity-60"></div>
+</div>
+<!-- Main Container -->
+<main class="w-full max-w-[1200px] px-margin-mobile md:px-margin-desktop grid md:grid-cols-2 gap-12 items-center">
+<!-- Left Side: Brand & Social Proof (Hidden on small mobile if space tight, but here for professional feel) -->
+<div class="hidden md:flex flex-col gap-8">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-3xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<h1 class="font-display-lg text-headline-lg text-primary">WriteWise AI</h1>
+</div>
+<div class="space-y-6">
+<h2 class="font-headline-lg text-headline-lg leading-tight">Elevate your academic integrity with <span class="text-secondary">AI-driven</span> precision.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    Join 50,000+ researchers and students using the Empathetic Expert to refine their prose and secure their citations.
+                </p>
+<div class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant flex gap-4 items-start">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a diverse academic professional in a bright, modern library setting. The lighting is soft and natural, emphasizing a professional yet accessible mood. The color palette matches the WriteWise brand with subtle blues and clean whites. High-quality digital photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_KSxB4w3vM-iwLyMW-EFwiGqTleLxqj7v5LzbP7RPDthPBaBO6LniZf2MgPWuXndHyqDWRogk1HGhw8JPiJDA7dxQ5Lfm7BVoKmcowTfXrmDemEGgwLb51gbbK5ucXsbjprAoCXAHaj_bB71TkpJUwItVl3Ev2iCCIShTTxwXANmg0V4MsouilIebi9oS_ciJiXeB3T0Rds2-t9aQIl3h_5EBMraIJv75I3dHiKUp2dBkivBPho94s9ugqVADGu-aQeoUZf39uzka"/>
+<div>
+<p class="font-body-md text-on-surface italic">"WriteWise didn't just catch my errors; it helped me understand how to structure my arguments better. It's a true writing partner."</p>
+<p class="font-label-sm text-label-sm mt-2 text-primary uppercase tracking-wider">— Dr. Aris Thorne, University of Ethics</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Auth Cards -->
+<div class="relative flex justify-center items-center w-full min-h-[600px]">
+<!-- Login Screen -->
+<section class="screen-transition active-screen w-full max-w-md bg-surface-container-lowest p-8 md:p-10 rounded-3xl auth-card flex flex-col" id="login-screen">
+<div class="mb-8">
+<h3 class="font-title-md text-title-md mb-2">Welcome Back</h3>
+<p class="font-body-sm text-on-surface-variant">Please enter your credentials to access your dashboard.</p>
+</div>
+<div class="space-y-4 mb-6">
+<button class="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-outline-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors group">
+<img alt="Google" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWtlHwMEs0CNj9_3S_Mxx9cfCbS_mi4HkANNK2vh7fmsz2B3D9Aaxg-ubf5ATOUXQ7PKiviZe4CBFTnG-NFjTYkpYc7tOK1jdpkRkAoWI0kTbohHq-LlDKuUZ9boQT8PrPrroOWXN5BHIHKAvC7wrzsOmjdF30baNjYUDy4GbXfaVLBgU954FwGEEdDon9PZgXjEpGvKW5DnlUQXIUrMYddXS07E6knSthcrKhdHYSR7qIwfYO4N17DajJAfZx2GfR4yOoBc9jfMVM"/>
+<span>Continue with Google</span>
+</button>
+</div>
+<div class="relative flex items-center my-6">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="mx-4 font-label-sm text-on-surface-variant uppercase text-[10px] tracking-widest">Or email login</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<form class="space-y-5" onsubmit="event.preventDefault();">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="email">Email Address</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" id="email" placeholder="name@university.edu" type="email"/>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface-variant block" for="password">Password</label>
+<button class="font-label-sm text-label-sm text-primary hover:underline" onclick="showScreen('forgot-screen')" type="button">Forgot password?</button>
+</div>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" id="password" placeholder="••••••••" type="password"/>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-title-md hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 mt-2">
+                        Sign In
+                    </button>
+</form>
+<p class="mt-8 text-center font-body-sm text-on-surface-variant">
+                    Don't have an account? 
+                    <button class="text-primary font-bold hover:underline" onclick="showScreen('signup-screen')">Create Account</button>
+</p>
+</section>
+<!-- Sign Up Screen -->
+<section class="screen-transition hidden-screen w-full max-w-md bg-surface-container-lowest p-8 md:p-10 rounded-3xl auth-card flex flex-col absolute top-0" id="signup-screen">
+<div class="mb-8">
+<h3 class="font-title-md text-title-md mb-2">Create Your Account</h3>
+<p class="font-body-sm text-on-surface-variant">Start your journey toward writing excellence today.</p>
+</div>
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">First Name</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" placeholder="Jane" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Last Name</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" placeholder="Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Institutional Email</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" placeholder="jane.doe@oxford.edu" type="email"/>
+<p class="text-[11px] text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                            Use your .edu or .ac email for academic discounts.
+                        </p>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Password</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" placeholder="Min. 8 characters" type="password"/>
+<div class="flex gap-2 mt-2">
+<div class="h-1 flex-1 bg-secondary-container rounded-full"></div>
+<div class="h-1 flex-1 bg-secondary-container rounded-full"></div>
+<div class="h-1 flex-1 bg-outline-variant rounded-full"></div>
+<div class="h-1 flex-1 bg-outline-variant rounded-full"></div>
+</div>
+</div>
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 rounded text-primary focus:ring-primary border-outline-variant" id="terms" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface-variant" for="terms">
+                            I agree to the <a class="text-primary underline" href="#">Ethical AI Policy</a> and <a class="text-primary underline" href="#">Terms of Service</a>.
+                        </label>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-title-md hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary/20 mt-2">
+                        Create Account
+                    </button>
+</form>
+<p class="mt-8 text-center font-body-sm text-on-surface-variant">
+                    Already have an account? 
+                    <button class="text-primary font-bold hover:underline" onclick="showScreen('login-screen')">Sign In</button>
+</p>
+</section>
+<!-- Forgot Password Screen -->
+<section class="screen-transition hidden-screen w-full max-w-md bg-surface-container-lowest p-8 md:p-10 rounded-3xl auth-card flex flex-col absolute top-0" id="forgot-screen">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary mb-6 transition-colors group" onclick="showScreen('login-screen')">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+<span class="font-label-md">Back to login</span>
+</button>
+<div class="mb-8">
+<div class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined text-3xl">lock_reset</span>
+</div>
+<h3 class="font-title-md text-title-md mb-2">Reset Password</h3>
+<p class="font-body-sm text-on-surface-variant">Enter the email associated with your account and we'll send a secure link to reset your password.</p>
+</div>
+<form class="space-y-6" onsubmit="event.preventDefault(); showSuccess();">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Email Address</label>
+<input class="w-full px-4 py-3 rounded-xl border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md bg-white" placeholder="your@email.com" type="email"/>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-title-md hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary/20" id="reset-btn">
+                        Send Reset Link
+                    </button>
+</form>
+<!-- Success State (Hidden initially) -->
+<div class="hidden mt-6 p-4 bg-secondary-container/30 border border-secondary/20 rounded-xl flex items-start gap-3" id="reset-success">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div>
+<p class="font-label-md text-on-secondary-container">Check your inbox!</p>
+<p class="text-body-sm text-on-secondary-container/80 mt-1">If an account exists for that email, you'll receive reset instructions shortly.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full py-6 px-margin-desktop hidden md:flex justify-between items-center text-on-surface-variant">
+<p class="font-body-sm text-body-sm">© 2024 WriteWise AI. Academic Integrity Guaranteed.</p>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-label-sm text-label-sm hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</footer>
+<script>
+        function showScreen(screenId) {
+            const screens = ['login-screen', 'signup-screen', 'forgot-screen'];
+            
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden-screen');
+                    el.classList.add('active-screen');
+                    // Reset success message if switching back
+                    if (id === 'forgot-screen') {
+                        document.getElementById('reset-success').classList.add('hidden');
+                        document.getElementById('reset-btn').classList.remove('opacity-50', 'pointer-events-none');
+                    }
+                } else {
+                    el.classList.add('hidden-screen');
+                    el.classList.remove('active-screen');
+                }
+            });
+        }
+
+        function showSuccess() {
+            const successMsg = document.getElementById('reset-success');
+            const btn = document.getElementById('reset-btn');
+            
+            successMsg.classList.remove('hidden');
+            btn.classList.add('opacity-50', 'pointer-events-none');
+            btn.textContent = "Email Sent";
+        }
+
+        // Simple validation visualization
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value && this.checkValidity()) {
+                    this.classList.add('border-secondary');
+                    this.classList.remove('border-outline');
+                } else if (this.value) {
+                    this.classList.add('border-error');
+                    this.classList.remove('border-outline');
+                }
+            });
+            input.addEventListener('input', function() {
+                this.classList.remove('border-secondary', 'border-error');
+                this.classList.add('border-primary');
+            });
+        });
+    </script>
+</body></html>

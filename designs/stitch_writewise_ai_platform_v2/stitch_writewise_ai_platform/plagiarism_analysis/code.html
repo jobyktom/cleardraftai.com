@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Plagiarism Results | WriteWise AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#0f2a90",
+                    "on-background": "#1a1b21",
+                    "surface-dim": "#dad9e2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#b9c3ff",
+                    "on-primary-fixed-variant": "#263da0",
+                    "inverse-surface": "#2f3037",
+                    "on-primary-fixed": "#001258",
+                    "on-primary-container": "#afbbff",
+                    "outline-variant": "#c5c5d4",
+                    "tertiary-container": "#833600",
+                    "inverse-primary": "#b9c3ff",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-tint": "#4156b9",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1ea",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#5f2500",
+                    "surface-container-low": "#f4f2fc",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-container": "#2e44a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "surface-container": "#efedf6",
+                    "background": "#fbf8ff",
+                    "secondary-container": "#86f898",
+                    "on-secondary-fixed": "#002108",
+                    "on-tertiary-container": "#ffab7f",
+                    "error": "#ba1a1a",
+                    "secondary": "#006e2c",
+                    "outline": "#757684",
+                    "on-tertiary-fixed": "#341100",
+                    "surface": "#fbf8ff",
+                    "primary-fixed": "#dee1ff",
+                    "surface-bright": "#fbf8ff",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1eff9",
+                    "tertiary-fixed": "#ffdbcb",
+                    "secondary-fixed": "#89fa9b",
+                    "on-surface": "#1a1b21",
+                    "surface-variant": "#e3e1ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "panel-width": "360px",
+                    "base": "4px",
+                    "sidebar-width": "280px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fbf8ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .match-highlight {
+            background-color: #ffdad6; /* error-container */
+            border-bottom: 2px solid #ba1a1a; /* error */
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .match-highlight:hover {
+            background-color: #ffb4ab;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .score-gauge-svg {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 z-40 bg-surface-container-low border-r border-outline-variant w-sidebar-width shadow-sm">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+</div>
+<div>
+<h1 class="font-title-md text-title-md font-extrabold text-primary">WriteWise AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline">Empathetic Expert</p>
+</div>
+</div>
+<button class="mx-4 mb-6 bg-primary text-on-primary py-3 rounded-xl font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-md">
+<span class="material-symbols-outlined">add</span>
+            New Document
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">My Documents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md">AI Analysis</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="content_paste_search">content_paste_search</span>
+<span class="font-label-md text-label-md">Plagiarism Check</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-sidebar-width min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="h-16 flex justify-between items-center w-full px-margin-desktop sticky top-0 z-30 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline cursor-pointer">arrow_back</span>
+<h2 class="font-title-md text-title-md font-bold text-on-surface">Analysis: Ethics_in_AI_Thesis_Draft_V2</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-6">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Documents</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 font-bold" href="#">Reports</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Templates</a>
+</div>
+<div class="flex items-center gap-3 border-l pl-6 border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a female academic with glasses, smiling warmly. The lighting is soft and natural, suggesting a high-end educational environment. The style is clean, modern, and minimalist with a shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZqP4useOxRtHEkOfe9rA89LB-pWjyMPHWSr8cuuxGv7AWuR56AMyzPqn4VebtLUSmFRsYIKCPrGPY5yTHcmCZJOVKTu31pvNfUNd762Ay5FvuOFpCGSMzSU9HSTlyuCkEsTA-LJnS26mVZ6uzx_PJohzTQ3y55mKnX2E34-C0xwsmq0U2jQmieFJ-psGEXVKjF7vnpstrK4IHKwxsSE91x6-HLUkbR2lhWRd96KOV62q7EbNvzxAYm2YuUeVjWLZVd1hisumweU61"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout for Plagiarism Results -->
+<div class="p-margin-desktop flex-1 grid grid-cols-12 gap-gutter max-w-container-max mx-auto w-full">
+<!-- Left Panel: Score & Overview (Bento Cell 1) -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter">
+<!-- Score Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-wider mb-4">Similarity Score</h3>
+<div class="flex flex-col items-center justify-center py-4">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full score-gauge-svg" viewbox="0 0 100 100">
+<circle class="text-surface-container-high stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<circle class="text-error stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="105.5" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-error">58%</span>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">High Risk</span>
+</div>
+</div>
+</div>
+<p class="text-body-sm text-center text-on-surface-variant mt-2">Significant overlap detected with existing academic publications.</p>
+</div>
+<!-- Match Distribution -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="font-label-md text-label-md text-on-surface font-bold mb-4">Source Types</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span>Academic Journals</span>
+<span class="font-bold">42%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 42%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span>Internet Sources</span>
+<span class="font-bold">12%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-secondary-fixed-dim h-full rounded-full" style="width: 12%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span>Student Papers</span>
+<span class="font-bold">4%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full">
+<div class="bg-outline h-full rounded-full" style="width: 4%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Disclaimer -->
+<div class="bg-surface-container p-4 rounded-lg border border-primary/10 flex gap-3">
+<span class="material-symbols-outlined text-primary text-lg">info</span>
+<p class="text-[12px] leading-relaxed text-on-surface-variant italic">
+                        Similarity results require human review. This report identifies matches to other texts but does not confirm plagiarism.
+                    </p>
+</div>
+</div>
+<!-- Middle Panel: Document Viewer (Bento Cell 2) -->
+<div class="col-span-12 lg:col-span-6">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm h-[calc(100vh-180px)] flex flex-col">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-lowest sticky top-0 rounded-t-xl">
+<span class="font-label-md text-on-surface">Document View</span>
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-surface-container-high rounded transition-colors">
+<span class="material-symbols-outlined text-outline">zoom_in</span>
+</button>
+<button class="p-1.5 hover:bg-surface-container-high rounded transition-colors">
+<span class="material-symbols-outlined text-outline">file_download</span>
+</button>
+</div>
+</div>
+<div class="p-8 overflow-y-auto leading-relaxed text-on-surface-variant font-body-md h-full space-y-6">
+<h1 class="text-on-surface font-bold text-xl mb-4">The Ethical Dimensions of Artificial Intelligence in Higher Education</h1>
+<p>
+                            Artificial Intelligence (AI) has rapidly transformed the landscape of modern academia. As institutions integrate advanced algorithms into their core infrastructures, the question of ethical governance becomes paramount. <span class="match-highlight" title="Match Found: MIT Technology Review">The implementation of machine learning models in pedagogical settings necessitates a rigorous framework that prioritizes student privacy and algorithmic transparency.</span>
+</p>
+<p>
+                            While the benefits of personalized learning are significant, we must also consider the potential for systemic bias. <span class="match-highlight" title="Match Found: Journal of Academic Ethics">Data-driven decision-making processes, if left unchecked, may inadvertently reinforce existing socioeconomic disparities. Researchers have noted that the "black box" nature of proprietary software presents a unique challenge to the fundamental principles of academic freedom and peer review.</span>
+</p>
+<p>
+                            Furthermore, the global reach of AI means that these ethical considerations are not limited by geographic borders. International collaboration is essential to establishing a unified set of standards. <span class="match-highlight" title="Match Found: Global AI Governance Report 2023">Cross-disciplinary dialogue between computer scientists, ethicists, and policy makers is required to ensure that technological advancements serve the public good rather than narrow corporate interests.</span>
+</p>
+<p>
+                            In conclusion, the path forward requires a balanced approach. We must embrace innovation while maintaining a steadfast commitment to the human values that define scholarly pursuit.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Panel: Sources (Bento Cell 3) -->
+<div class="col-span-12 lg:col-span-3 space-y-gutter overflow-y-auto max-h-[calc(100vh-180px)] pr-2">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-label-md text-label-md font-bold text-on-surface">Matched Sources (14)</h3>
+<span class="material-symbols-outlined text-outline cursor-pointer">filter_list</span>
+</div>
+<!-- Source Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-l-error border-y border-r border-outline-variant shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded">32% MATCH</span>
+<span class="material-symbols-outlined text-outline text-sm">open_in_new</span>
+</div>
+<h4 class="font-label-md text-on-surface leading-snug mb-2 font-bold">MIT Technology Review: Ethics in ML</h4>
+<p class="text-[12px] text-on-surface-variant italic mb-3 line-clamp-2">"...implementation of machine learning models in pedagogical settings necessitates a rigorous framework..."</p>
+<div class="flex items-center gap-2 text-[10px] text-outline">
+<span class="material-symbols-outlined text-[14px]">public</span>
+                        technologyreview.com/ethics-ai-edu
+                    </div>
+</div>
+<!-- Source Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-l-tertiary-container border-y border-r border-outline-variant shadow-sm hover:shadow-md transition-all cursor-pointer opacity-90">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold px-2 py-0.5 rounded">18% MATCH</span>
+<span class="material-symbols-outlined text-outline text-sm">open_in_new</span>
+</div>
+<h4 class="font-label-md text-on-surface leading-snug mb-2 font-bold">Journal of Academic Ethics</h4>
+<p class="text-[12px] text-on-surface-variant italic mb-3 line-clamp-2">"Data-driven decision-making processes, if left unchecked, may inadvertently reinforce existing..."</p>
+<div class="flex items-center gap-2 text-[10px] text-outline">
+<span class="material-symbols-outlined text-[14px]">book</span>
+                        Academic Press / Vol. 42
+                    </div>
+</div>
+<!-- Source Card 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-l-primary border-y border-r border-outline-variant shadow-sm hover:shadow-md transition-all cursor-pointer opacity-90">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] font-bold px-2 py-0.5 rounded">8% MATCH</span>
+<span class="material-symbols-outlined text-outline text-sm">open_in_new</span>
+</div>
+<h4 class="font-label-md text-on-surface leading-snug mb-2 font-bold">Global AI Governance Report 2023</h4>
+<p class="text-[12px] text-on-surface-variant italic mb-3 line-clamp-2">"Cross-disciplinary dialogue between computer scientists, ethicists, and policy makers..."</p>
+<div class="flex items-center gap-2 text-[10px] text-outline">
+<span class="material-symbols-outlined text-[14px]">description</span>
+                        UNESCO Digital Library
+                    </div>
+</div>
+<!-- Source Card 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-l-outline border-y border-r border-outline-variant shadow-sm hover:shadow-md transition-all cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-surface-container-highest text-on-surface-variant text-[10px] font-bold px-2 py-0.5 rounded">2% MATCH</span>
+<span class="material-symbols-outlined text-outline text-sm">open_in_new</span>
+</div>
+<h4 class="font-label-md text-on-surface leading-snug mb-2">Harvard Student Repository</h4>
+<p class="text-[12px] text-on-surface-variant italic mb-3 line-clamp-1">"The rapid transformation of the landscape of modern academia..."</p>
+<div class="flex items-center gap-2 text-[10px] text-outline">
+<span class="material-symbols-outlined text-[14px]">school</span>
+                        Student Submission (Confidential)
+                    </div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-4 border-2 border-dashed border-outline-variant rounded-xl text-outline font-label-md hover:border-primary hover:text-primary transition-all flex flex-col items-center justify-center gap-1">
+<span class="material-symbols-outlined">expand_more</span>
+                    View All Sources
+                </button>
+</div>
+</div>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-highest border-t border-outline-variant mt-auto">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">WriteWise AI</span>
+<p class="text-on-surface-variant font-body-sm text-body-sm">© 2024 WriteWise AI. Academic Integrity Guaranteed.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-body-sm" href="#">Ethical AI Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm font-body-sm" href="#">Contact</a>
+</div>
+</footer>
+</main>
+<!-- Floating Help FAB -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">help</span>
+</button>
+<script>
+        // Micro-interaction: Highlight related source when clicking text matches
+        document.querySelectorAll('.match-highlight').forEach(highlight => {
+            highlight.addEventListener('click', () => {
+                const sourceName = highlight.getAttribute('title').split(': ')[1];
+                // In a real app, this would scroll and highlight the source card
+                console.log(`Navigating to source: ${sourceName}`);
+                highlight.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+                setTimeout(() => highlight.classList.remove('ring-2', 'ring-primary', 'ring-offset-2'), 2000);
+            });
+        });
+
+        // Simple smooth scroll for bento panels
+        document.querySelector('.col-span-12.lg\\:col-span-3.space-y-gutter.overflow-y-auto').addEventListener('scroll', function() {
+            // Shadow effect on scroll
+            const header = this.previousElementSibling;
+        });
+    </script>
+</body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteWise AI | Improvement View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-diff-remove {
+            background-color: #fee2e2;
+            text-decoration: line-through;
+            color: #991b1b;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        .text-diff-add {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 0 2px;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        /* Custom Scrollbar for the editor feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary": "#0f2a90",
+                      "on-background": "#1a1b21",
+                      "surface-dim": "#dad9e2",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-container": "#00722f",
+                      "primary-fixed-dim": "#b9c3ff",
+                      "on-primary-fixed-variant": "#263da0",
+                      "inverse-surface": "#2f3037",
+                      "on-primary-fixed": "#001258",
+                      "on-primary-container": "#afbbff",
+                      "outline-variant": "#c5c5d4",
+                      "tertiary-container": "#833600",
+                      "inverse-primary": "#b9c3ff",
+                      "secondary-fixed-dim": "#6ddd81",
+                      "surface-tint": "#4156b9",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e3e1ea",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-error": "#ffffff",
+                      "tertiary": "#5f2500",
+                      "surface-container-low": "#f4f2fc",
+                      "surface-container-high": "#e9e7f0",
+                      "primary-container": "#2e44a7",
+                      "on-primary": "#ffffff",
+                      "on-surface-variant": "#454652",
+                      "on-tertiary-fixed-variant": "#793100",
+                      "surface-container": "#efedf6",
+                      "background": "#fbf8ff",
+                      "secondary-container": "#86f898",
+                      "on-secondary-fixed": "#002108",
+                      "on-tertiary-container": "#ffab7f",
+                      "error": "#ba1a1a",
+                      "secondary": "#006e2c",
+                      "outline": "#757684",
+                      "on-tertiary-fixed": "#341100",
+                      "surface": "#fbf8ff",
+                      "primary-fixed": "#dee1ff",
+                      "surface-bright": "#fbf8ff",
+                      "tertiary-fixed-dim": "#ffb691",
+                      "on-secondary-fixed-variant": "#005320",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f1eff9",
+                      "tertiary-fixed": "#ffdbcb",
+                      "secondary-fixed": "#89fa9b",
+                      "on-surface": "#1a1b21",
+                      "surface-variant": "#e3e1ea"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "panel-width": "360px",
+                      "base": "4px",
+                      "sidebar-width": "280px",
+                      "container-max": "1440px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "title-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Top Navigation Bar -->
+<nav class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-title-md font-bold text-primary">WriteWise AI</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-bold font-body-md" href="#">Documents</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Reports</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Team</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Templates</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-all">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high p-2 rounded-full transition-all">help</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution headshot of a female researcher with a warm, confident expression. She is wearing a modern navy blue blazer in a brightly lit, minimalist office setting with soft natural window lighting. The overall aesthetic is professional, academic, and modern, using clean white surfaces and soft blue highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_v7AZcTsfyKR9nvPc7oZWki_gsueHaUJb8BwHxLXrUHdmUUkzhAbb4aS_Tfd5xa0KqIGPsDAMYCZg8ACJZMC-wROA2AUsPHp20piumRcnvBvOqfo-AocHd9TeiyFvw4Cue-oOnTzxujuN-RWKUjhEqmgKgQqlTiC6OxR6MhsVo1vnKHtR9hfalEAV3zXQvKOwr7FT2LelnxjRSceZBkvR5ZID7GRmrf5TfN6Dxy-8UUJutRTpZhjEk5ZTcDCz1P703dGux5abWhnC"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md font-bold hover:opacity-90 transition-all">Analyze Now</button>
+</div>
+</nav>
+<div class="flex h-[calc(100vh-64px)] overflow-hidden">
+<!-- Sidebar -->
+<aside class="fixed left-0 top-16 h-full w-sidebar-width flex flex-col py-6 z-40 bg-surface-container-low border-r border-outline-variant shadow-sm hidden md:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<div>
+<h2 class="font-title-md text-on-surface font-extrabold leading-tight">WriteWise AI</h2>
+<p class="text-label-sm text-on-surface-variant">Empathetic Expert</p>
+</div>
+</div>
+<button class="mt-6 w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary px-4 py-3 rounded-lg font-label-md font-bold hover:opacity-90 transition-all">
+<span class="material-symbols-outlined">add</span> New Document
+                </button>
+</div>
+<nav class="flex-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md">My Documents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md">AI Analysis</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">content_paste_search</span>
+<span class="font-label-md">Plagiarism Check</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-2 pt-4 mt-auto border-t border-outline-variant">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area: Editor Workspace -->
+<main class="flex-1 ml-0 md:ml-sidebar-width h-full flex flex-col relative">
+<!-- Context Header -->
+<header class="h-14 px-margin-desktop flex items-center justify-between bg-surface border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary">auto_fix_high</span>
+<h1 class="font-title-md text-on-surface">Improvement Analysis: <span class="font-normal opacity-70">Sustainability Report 2024</span></h1>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-label-md text-on-surface-variant bg-surface-container-high px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                        Version 2.4
+                    </div>
+</div>
+</header>
+<!-- Split Screen View -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left: Original -->
+<section class="flex-1 flex flex-col border-r border-outline-variant overflow-hidden bg-surface-container-lowest">
+<div class="p-4 bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-on-surface-variant uppercase tracking-wider">Original Text</span>
+<span class="text-label-sm text-on-surface-variant">420 Words</span>
+</div>
+<div class="flex-1 overflow-y-auto p-12 leading-relaxed font-body-lg text-on-surface-variant selection:bg-primary-container selection:text-white">
+<h2 class="font-headline-lg mb-6 text-on-surface">The Future of Green Energy</h2>
+<p class="mb-6">
+                            It is <span class="text-diff-remove">widely considered by most people</span> that the transition to green energy is <span class="text-diff-remove">extremely</span> important. Many companies <span class="text-diff-remove">are trying to make</span> progress in this area <span class="text-diff-remove">but they are not doing it fast enough</span>. This is <span class="text-diff-remove">because of</span> various economic factors and technical limitations.
+                        </p>
+<p class="mb-6">
+                            In the current landscape, the <span class="text-diff-remove">implementation</span> of renewable systems <span class="text-diff-remove">shows a lot of promise</span>. However, the costs <span class="text-diff-remove">can be very high for some businesses</span> to afford right now. We must <span class="text-diff-remove">look at</span> ways to improve this situation <span class="text-diff-remove">going forward</span>.
+                        </p>
+</div>
+</section>
+<!-- Right: Improved -->
+<section class="flex-1 flex flex-col overflow-hidden bg-white relative">
+<div class="p-4 bg-primary/5 border-b border-outline-variant flex justify-between items-center">
+<span class="font-label-md text-primary uppercase tracking-wider font-bold">Improved Version</span>
+<div class="flex gap-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-label-sm font-bold">88% Clarity Score</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-12 leading-relaxed font-body-lg text-on-surface selection:bg-secondary-container">
+<h2 class="font-headline-lg mb-6">The Future of Sustainable Power</h2>
+<p class="mb-6">
+                            Global consensus <span class="text-diff-add">affirms</span> that the green energy transition is <span class="text-diff-add">critical</span>. While numerous corporations <span class="text-diff-add">prioritize</span> progress in this sector, <span class="text-diff-add">deployment remains sluggish</span>. This <span class="text-diff-add">stems from</span> complex economic variables and technical constraints.
+                        </p>
+<p class="mb-6">
+                            Today, the <span class="text-diff-add">integration</span> of renewable systems <span class="text-diff-add">demonstrates significant potential</span>. Nevertheless, <span class="text-diff-add">prohibitive capital requirements</span> often deter immediate adoption. Stakeholders must <span class="text-diff-add">evaluate</span> strategies to accelerate this <span class="text-diff-add">evolution</span>.
+                        </p>
+</div>
+<!-- Change Reasons Panel (Contextual Right Sidebar) -->
+<div class="absolute top-4 right-4 w-panel-width flex flex-col gap-4">
+<!-- Score Gauges / Meta Panel -->
+<div class="glass-panel rounded-xl border border-outline-variant shadow-lg p-5">
+<h3 class="font-title-md text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">analytics</span>
+                                Improvement Metrics
+                            </h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center p-3 bg-surface rounded-lg border border-outline-variant">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="32" cy="32" fill="transparent" r="28" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="32" cy="32" fill="transparent" r="28" stroke="#006e2c" stroke-dasharray="175.9" stroke-dashoffset="30" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-md font-bold text-secondary">82%</span>
+</div>
+<span class="text-label-sm mt-2">Clarity</span>
+</div>
+<div class="flex flex-col items-center p-3 bg-surface rounded-lg border border-outline-variant">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle cx="32" cy="32" fill="transparent" r="28" stroke="#e5e7eb" stroke-width="4"></circle>
+<circle cx="32" cy="32" fill="transparent" r="28" stroke="#0f2a90" stroke-dasharray="175.9" stroke-dashoffset="15" stroke-width="4"></circle>
+</svg>
+<span class="absolute text-label-md font-bold text-primary">92%</span>
+</div>
+<span class="text-label-sm mt-2">Tone</span>
+</div>
+</div>
+</div>
+<!-- Change Log Cards -->
+<div class="max-h-[512px] overflow-y-auto flex flex-col gap-3 pb-20">
+<!-- Reason 1 -->
+<div class="glass-panel p-4 rounded-xl border-l-4 border-primary border-t border-r border-b border-outline-variant hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold uppercase">Clarity</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">info</span>
+</div>
+<p class="text-body-sm font-medium mb-1">Removed wordiness and passive voice.</p>
+<p class="text-[12px] text-on-surface-variant italic">"widely considered by most people" → "Global consensus affirms"</p>
+</div>
+<!-- Reason 2 -->
+<div class="glass-panel p-4 rounded-xl border-l-4 border-secondary border-t border-r border-b border-outline-variant hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded text-[10px] font-bold uppercase">Structure</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">bolt</span>
+</div>
+<p class="text-body-sm font-medium mb-1">Strengthened verb choice for impact.</p>
+<p class="text-[12px] text-on-surface-variant italic">"are trying to make" → "prioritize"</p>
+</div>
+<!-- Reason 3 -->
+<div class="glass-panel p-4 rounded-xl border-l-4 border-tertiary border-t border-r border-b border-outline-variant hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-0.5 rounded text-[10px] font-bold uppercase">Tone</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">auto_awesome</span>
+</div>
+<p class="text-body-sm font-medium mb-1">Elevated vocabulary for professional context.</p>
+<p class="text-[12px] text-on-surface-variant italic">"can be very high for some businesses" → "prohibitive capital requirements"</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer Action Bar -->
+<footer class="h-20 bg-surface-container-highest border-t border-outline-variant px-margin-desktop flex items-center justify-between z-50">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-all font-label-md">
+<span class="material-symbols-outlined">undo</span>
+                        Reject Changes
+                    </button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-all font-label-md">
+<span class="material-symbols-outlined">content_copy</span>
+                        Copy
+                    </button>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2 rounded-lg border border-outline text-primary font-label-md font-bold hover:bg-surface-container-high transition-all">
+                        Save as New Version
+                    </button>
+<button class="px-8 py-3 rounded-lg bg-primary text-on-primary font-label-md font-bold shadow-md hover:bg-primary-container transition-all flex items-center gap-2">
+<span class="material-symbols-outlined">check_circle</span>
+                        Accept Changes
+                    </button>
+</div>
+</footer>
+</main>
+</div>
+<!-- Mobile Navigation Shell -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest border-t border-outline-variant flex justify-around items-center z-[100] px-4">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="text-[10px] font-bold">Documents</span>
+</button>
+<button class="w-12 h-12 -mt-8 bg-primary rounded-full shadow-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-[10px]">AI</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Settings</span>
+</button>
+</div>
+<script>
+        // Micro-interaction for the "Accept" button
+        const acceptBtn = document.querySelector('button:contains("Accept Changes")');
+        if(acceptBtn) {
+            acceptBtn.addEventListener('mousedown', () => {
+                acceptBtn.classList.add('scale-95');
+            });
+            acceptBtn.addEventListener('mouseup', () => {
+                acceptBtn.classList.remove('scale-95');
+            });
+        }
+
+        // Simulating text highlighting interaction
+        const reasonCards = document.querySelectorAll('.glass-panel.cursor-pointer');
+        reasonCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

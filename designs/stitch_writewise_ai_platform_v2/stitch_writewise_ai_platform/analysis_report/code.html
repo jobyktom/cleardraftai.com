@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteWise AI | Exportable Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#0f2a90",
+                    "on-background": "#1a1b21",
+                    "surface-dim": "#dad9e2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#b9c3ff",
+                    "on-primary-fixed-variant": "#263da0",
+                    "inverse-surface": "#2f3037",
+                    "on-primary-fixed": "#001258",
+                    "on-primary-container": "#afbbff",
+                    "outline-variant": "#c5c5d4",
+                    "tertiary-container": "#833600",
+                    "inverse-primary": "#b9c3ff",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-tint": "#4156b9",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1ea",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#5f2500",
+                    "surface-container-low": "#f4f2fc",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-container": "#2e44a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "surface-container": "#efedf6",
+                    "background": "#fbf8ff",
+                    "secondary-container": "#86f898",
+                    "on-secondary-fixed": "#002108",
+                    "on-tertiary-container": "#ffab7f",
+                    "error": "#ba1a1a",
+                    "secondary": "#006e2c",
+                    "outline": "#757684",
+                    "on-tertiary-fixed": "#341100",
+                    "surface": "#fbf8ff",
+                    "primary-fixed": "#dee1ff",
+                    "surface-bright": "#fbf8ff",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1eff9",
+                    "tertiary-fixed": "#ffdbcb",
+                    "secondary-fixed": "#89fa9b",
+                    "on-surface": "#1a1b21",
+                    "surface-variant": "#e3e1ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "panel-width": "360px",
+                    "base": "4px",
+                    "sidebar-width": "280px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf8ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .report-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm;
+            margin: 2rem auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e5e7eb;
+        }
+        @media print {
+            body { background: white; padding: 0; margin: 0; }
+            .report-page { box-shadow: none; border: none; margin: 0; width: 100%; }
+            .no-print { display: none; }
+        }
+        .gauge-ring {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+    </style>
+</head>
+<body class="text-on-background bg-background">
+<!-- Top Navigation (Shell Implementation) -->
+<nav class="bg-surface/80 backdrop-blur-md flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 border-b border-outline-variant no-print">
+<div class="flex items-center gap-4">
+<span class="font-display-lg text-display-lg font-bold text-primary">WriteWise AI</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Documents</a>
+<a class="font-body-md text-body-md text-primary border-b-2 border-primary pb-1 font-bold" href="#">Reports</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Team</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Templates</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 transition-all" onclick="window.print()">
+<span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+                Export PDF
+            </button>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-xs">JD</div>
+</div>
+</nav>
+<main class="flex">
+<!-- Sidebar Shell (Inactive for focused report view, but hinted) -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-sidebar-width flex flex-col py-6 border-r border-outline-variant bg-surface-container-low hidden lg:flex no-print">
+<div class="flex flex-col gap-1 px-2">
+<div class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant px-4 py-3 mx-2 hover:bg-surface-container-high rounded-lg transition-all">
+<span class="material-symbols-outlined">description</span>
+<span class="font-label-md text-label-md">My Documents</span>
+</div>
+<div class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Analysis Report</span>
+</div>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-4 px-4">
+<div class="p-4 bg-primary/5 rounded-xl border border-primary/10">
+<p class="font-label-sm text-primary mb-1">Academic Integrity</p>
+<p class="text-xs text-on-surface-variant">Verified by WriteWise AI Expert Systems</p>
+</div>
+</div>
+</aside>
+<!-- Main Report Canvas -->
+<div class="flex-1 lg:ml-sidebar-width transition-all">
+<article class="report-page">
+<!-- Report Header -->
+<header class="flex justify-between items-start border-b-2 border-primary pb-8 mb-10">
+<div>
+<div class="flex items-center gap-2 text-primary mb-2">
+<span class="material-symbols-outlined">verified</span>
+<span class="font-label-sm uppercase tracking-wider">Analysis Integrity Report</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-4">Executive Writing Summary</h1>
+<div class="space-y-1">
+<p class="font-body-sm text-on-surface-variant"><strong>Document ID:</strong> WW-2024-0892-RT</p>
+<p class="font-body-sm text-on-surface-variant"><strong>Date Generated:</strong> May 14, 2024 • 14:32 GMT</p>
+</div>
+</div>
+<div class="text-right">
+<div class="mb-4">
+<span class="material-symbols-outlined text-primary text-5xl">psychology</span>
+</div>
+<p class="font-title-md text-title-md text-primary font-extrabold">WriteWise AI</p>
+<p class="font-body-sm text-on-surface-variant">Empathetic Expert Engine</p>
+</div>
+</header>
+<!-- Document Info Card -->
+<section class="grid grid-cols-3 gap-6 mb-12">
+<div class="col-span-2 p-6 bg-surface-container-low rounded-xl border border-outline-variant">
+<h2 class="font-title-md text-title-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+                            Document Details
+                        </h2>
+<div class="grid grid-cols-2 gap-y-4">
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase">Title</p>
+<p class="font-body-md font-semibold">Advancements in Neural Architectures</p>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase">Author</p>
+<p class="font-body-md font-semibold">Julianna Sterling</p>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase">Word Count</p>
+<p class="font-body-md font-semibold">3,482 words</p>
+</div>
+<div>
+<p class="font-label-sm text-on-surface-variant uppercase">Reading Time</p>
+<p class="font-body-md font-semibold">~14 minutes</p>
+</div>
+</div>
+</div>
+<!-- Overall Score Gauge -->
+<div class="flex flex-col items-center justify-center p-6 bg-primary text-on-primary rounded-xl">
+<p class="font-label-sm uppercase mb-4 opacity-80">Composite Score</p>
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="opacity-20" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="gauge-ring" cx="64" cy="64" fill="transparent" r="58" stroke="#86f898" stroke-dasharray="364.4" stroke-dashoffset="43.7" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-3xl font-bold">88</span>
+</div>
+<p class="mt-4 font-label-md text-secondary-fixed">Strong Quality</p>
+</div>
+</section>
+<!-- Bento Grid Summaries -->
+<section class="grid grid-cols-2 gap-6 mb-12">
+<!-- AI Risk -->
+<div class="p-6 border border-outline-variant rounded-xl flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-title-md text-title-md">AI Risk Probability</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm">Low Risk</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-4">Analysis suggests 94% human-authored content. High structural variability and unique lexical choices indicate natural composition.</p>
+<div class="mt-auto flex items-center gap-2 text-primary font-label-sm">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                            Verified Human Intent
+                        </div>
+</div>
+<!-- Plagiarism -->
+<div class="p-6 border border-outline-variant rounded-xl flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-title-md text-title-md">Plagiarism Check</h3>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-sm">3% Match</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-4">Minimal overlaps detected with public repositories. Identified matches are standard academic phrases and technical terminology.</p>
+<div class="mt-auto flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-sm">link</span>
+                            2 Sources Identified
+                        </div>
+</div>
+<!-- Readability -->
+<div class="p-6 border border-outline-variant rounded-xl flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-title-md text-title-md">Readability Profile</h3>
+<span class="bg-primary-fixed text-on-primary-fixed px-3 py-1 rounded-full font-label-sm">Academic</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-4">Flesch-Kincaid Grade Level: 14.5. The prose is sophisticated, suitable for peer-reviewed journals and technical documentation.</p>
+<div class="mt-auto flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-sm">bar_chart</span>
+                            High Complexity
+                        </div>
+</div>
+<!-- Citations -->
+<div class="p-6 border border-outline-variant rounded-xl flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-title-md text-title-md">Citation Health</h3>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-sm">Perfect</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-4">24 unique citations found. Cross-referenced against major databases. 100% of claims are supported by documented evidence.</p>
+<div class="mt-auto flex items-center gap-2 text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-sm">history_edu</span>
+                            APA 7th Edition Format
+                        </div>
+</div>
+</section>
+<!-- Detailed Observations -->
+<section class="mb-12">
+<h2 class="font-title-md text-title-md mb-6 pb-2 border-b border-outline-variant">Core Observations</h2>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 hover:bg-surface-container-low transition-colors rounded-lg group">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">trending_up</span>
+</div>
+<div>
+<p class="font-label-md text-on-background">Structural Strength</p>
+<p class="font-body-sm text-on-surface-variant">The transition from methodology to results is logically sound. Narrative flow supports the primary thesis consistently throughout the 3,000+ words.</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 hover:bg-surface-container-low transition-colors rounded-lg group border-l-4 border-tertiary">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary">lightbulb</span>
+</div>
+<div>
+<p class="font-label-md text-on-background">Optimization Opportunity</p>
+<p class="font-body-sm text-on-surface-variant">Three paragraphs in Section 4 exhibit repetitive sentence beginnings ("The data shows...", "The results show..."). Consider varying syntax for better engagement.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Responsible AI Disclaimer -->
+<section class="p-6 bg-surface-container rounded-lg mb-8">
+<div class="flex items-center gap-2 mb-2 text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm">gavel</span>
+<h3 class="font-label-md uppercase">Responsible AI Disclosure</h3>
+</div>
+<p class="font-body-sm text-on-surface-variant leading-relaxed italic">
+                        This report was generated using WriteWise AI’s proprietary forensic linguistic models. While our analysis is highly accurate, it should be used as a supplementary tool in a broader academic or professional review process. Academic integrity remains the ultimate responsibility of the author. WriteWise AI does not store user documents beyond the session period unless explicitly saved to the cloud.
+                    </p>
+</section>
+<!-- Footer -->
+<footer class="mt-12 pt-8 border-t border-outline-variant flex justify-between items-center text-on-surface-variant">
+<div class="flex items-center gap-4">
+<img class="w-6 h-6 grayscale opacity-50" data-alt="A small, elegant circular logo of WriteWise AI with a stylized 'W' in deep indigo, placed against a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn-IcbOU4xk3kQVBY22CkFkOroKOron8hs7wl-iSI3NJL3QqkOFk4Iay0ZFuXTNuBXq6w_m2k0gjyCjljdHeu37RH3JgNw7KBVAXZ6QKzDksK_1O5ATbUS9VAV77hpcPKtZDnBRVz8SFX3dmArtitEeFZzyRAa22D99jSE021H2SAZ_CyiA1oENkTQX4ndde9bsVR24fBPlUouT5sG5b8CVs4y784sP8FGnLv0SvkLcwpVd-H9pJuJ9KEhjo4vnOB6o07aLnSkPpBY"/>
+<p class="font-body-sm">© 2024 WriteWise AI. Academic Integrity Guaranteed.</p>
+</div>
+<div class="flex gap-4 text-xs font-label-sm uppercase">
+<a class="hover:text-primary" href="#">Terms</a>
+<a class="hover:text-primary" href="#">Ethical AI</a>
+<a class="hover:text-primary" href="#">Privacy</a>
+</div>
+</footer>
+</article>
+</div>
+</main>
+<!-- Interactive Layer / Tooltips -->
+<div class="fixed bottom-8 right-8 bg-on-background text-on-primary px-6 py-3 rounded-lg shadow-xl translate-y-20 opacity-0 transition-all duration-300 no-print flex items-center gap-3" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed">download_done</span>
+<span class="font-label-md">Report ready for local archival</span>
+</div>
+<script>
+        // Micro-interaction for the print/export button
+        window.onbeforeprint = () => {
+            console.log("Preparing layout for print...");
+        };
+
+        // Simple toast animation on page load
+        setTimeout(() => {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 5000);
+        }, 1000);
+    </script>
+</body></html>

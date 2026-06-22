@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WriteWise AI - Empathetic Expert Writing Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Shared Style Guidance Application -->
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf8ff; /* Theme background */
+            color: #1a1b21; /* Theme on-background */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+        .tonal-elevation-1 {
+            background-color: #ffffff;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .sidebar-accent-amber { border-left: 4px solid #f59e0b; }
+        .sidebar-accent-red { border-left: 4px solid #ba1a1a; }
+        .sidebar-accent-green { border-left: 4px solid #006e2c; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f2a90",
+                        "on-background": "#1a1b21",
+                        "surface-dim": "#dad9e2",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#00722f",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-primary-fixed-variant": "#263da0",
+                        "inverse-surface": "#2f3037",
+                        "on-primary-fixed": "#001258",
+                        "on-primary-container": "#afbbff",
+                        "outline-variant": "#c5c5d4",
+                        "tertiary-container": "#833600",
+                        "inverse-primary": "#b9c3ff",
+                        "secondary-fixed-dim": "#6ddd81",
+                        "surface-tint": "#4156b9",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e3e1ea",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "tertiary": "#5f2500",
+                        "surface-container-low": "#f4f2fc",
+                        "surface-container-high": "#e9e7f0",
+                        "primary-container": "#2e44a7",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#454652",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "surface-container": "#efedf6",
+                        "background": "#fbf8ff",
+                        "secondary-container": "#86f898",
+                        "on-secondary-fixed": "#002108",
+                        "on-tertiary-container": "#ffab7f",
+                        "error": "#ba1a1a",
+                        "secondary": "#006e2c",
+                        "outline": "#757684",
+                        "on-tertiary-fixed": "#341100",
+                        "surface": "#fbf8ff",
+                        "primary-fixed": "#dee1ff",
+                        "surface-bright": "#fbf8ff",
+                        "tertiary-fixed-dim": "#ffb691",
+                        "on-secondary-fixed-variant": "#005320",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f1eff9",
+                        "tertiary-fixed": "#ffdbcb",
+                        "secondary-fixed": "#89fa9b",
+                        "on-surface": "#1a1b21",
+                        "surface-variant": "#e3e1ea"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "panel-width": "360px",
+                        "sidebar-width": "280px",
+                        "container-max": "1440px",
+                        "margin-desktop": "32px"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background selection:bg-primary-container selection:text-white">
+<!-- TopNavBar from Shared Components -->
+<nav class="bg-surface/80 backdrop-blur-md flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-display-lg text-display-lg font-bold text-primary">WriteWise AI</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#features">Features</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#how-it-works">How it Works</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#pricing">Pricing</a>
+<a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#team">Team</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-label-md text-primary px-4 py-2 hover:bg-surface-container-low rounded-lg transition-all">Login</button>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-md hover:opacity-90 transition-all shadow-sm">Start Free</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-20 pb-32 overflow-hidden">
+
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-sm mb-6">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+                Academic Integrity Guaranteed
+            </div>
+<h1 class="font-display-lg text-display-lg text-on-background max-w-4xl tracking-tight leading-tight mb-6">
+                Improve your writing. Check originality. <span class="text-primary">Write with confidence.</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mb-10">
+                An ethical AI writing assistant for clarity, plagiarism awareness, readability, and citation support. Empower your academic and professional journey.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 mb-20">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-title-md hover:scale-[1.02] transition-transform shadow-lg">Get Started Free</button>
+<button class="flex items-center gap-2 border border-outline px-8 py-4 rounded-xl font-title-md text-on-background hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">play_circle</span>
+                    See How it Works
+                </button>
+</div>
+<!-- Hero Visual: Dashboard Mockup -->
+<div class="w-full max-w-5xl rounded-2xl border border-outline-variant bg-white shadow-2xl overflow-hidden relative group">
+<div class="flex h-8 bg-surface-container-highest items-center px-4 gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-error"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-secondary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-[1fr_320px] h-[600px]">
+<!-- Main Writing Canvas -->
+<div class="p-8 text-left bg-white overflow-y-auto">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-title-md text-on-background">Research_Paper_Draft_v1.docx</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant text-label-sm rounded">Draft</span>
+<span class="px-2 py-1 bg-primary-container/10 text-primary text-label-sm rounded">Analysing...</span>
+</div>
+</div>
+<div class="space-y-6 font-body-md text-on-surface-variant leading-relaxed opacity-80">
+<p>The impact of artificial intelligence on modern academic practices remains a subject of intense debate. While some argue that generative models undermine the integrity of the educational process, others suggest that these tools can be harnessed to enhance critical thinking and research efficiency. </p>
+<p class="bg-error-container/30 border-b-2 border-error p-1 inline rounded">In this context, the integration of ethical guidelines is paramount. Many institutions are currently grappling with the challenge of defining what constitutes acceptable use of AI in written assignments.</p>
+<p>However, preliminary findings suggest that students who engage with AI assistants as peer-review tools rather than shortcut mechanisms tend to produce more coherent and logically structured arguments. This paradox highlights the need for a more nuanced approach to AI literacy in higher education.</p>
+</div>
+</div>
+<!-- Contextual Right Panel (AI Analysis) -->
+<div class="bg-surface-container-low border-l border-outline-variant p-6 space-y-6 overflow-y-auto">
+<h4 class="font-label-md text-primary uppercase tracking-wider">Analysis Overview</h4>
+<!-- Score Gauges -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border-4 border-secondary-container flex items-center justify-center mb-2">
+<span class="font-bold text-secondary">88</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Originality</span>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-sm border border-outline-variant flex flex-col items-center">
+<div class="w-16 h-16 rounded-full border-4 border-primary-container/20 flex items-center justify-center mb-2">
+<span class="font-bold text-primary">74</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Readability</span>
+</div>
+</div>
+<!-- Analysis Cards -->
+<div class="space-y-4">
+<div class="bg-white p-4 rounded-lg shadow-sm sidebar-accent-red">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-error">AI-Risk Detected</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Sentence 4 shows high probability of generative patterns. Consider rephrasing.</p>
+</div>
+<div class="bg-white p-4 rounded-lg shadow-sm sidebar-accent-amber">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-tertiary">Citation Needed</span>
+<span class="material-symbols-outlined text-tertiary">link</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Potential match found in "Journal of Ed-Tech, 2023". Add reference?</p>
+</div>
+<div class="bg-white p-4 rounded-lg shadow-sm sidebar-accent-green">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-md text-secondary">Clarity Improved</span>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Paragraph 1 restructured for better flow. Changes applied.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Feature Section -->
+<section class="py-24 bg-white" id="features">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Precision tools for every writer</h2>
+<p class="font-body-lg text-on-surface-variant max-w-xl">Our suite of intelligent features ensures your work is original, clear, and perfectly cited.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 md:grid-rows-2 gap-6 h-auto md:h-[800px]">
+<!-- Writing Improver (Large) -->
+<div class="md:col-span-8 md:row-span-1 bg-surface-container-low rounded-3xl p-8 flex flex-col justify-between border border-outline-variant hover:shadow-xl transition-all group overflow-hidden relative">
+<div class="max-w-md">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">auto_fix_high</span>
+<h3 class="font-title-md text-on-background mb-2">Writing Improver</h3>
+<p class="font-body-md text-on-surface-variant">Advanced semantic analysis suggests tonal shifts and structural improvements while maintaining your unique voice.</p>
+</div>
+<div class="absolute right-0 bottom-0 translate-x-4 translate-y-4 opacity-50 group-hover:scale-110 group-hover:opacity-100 transition-all">
+
+</div>
+</div>
+<!-- Plagiarism Checker -->
+<div class="md:col-span-4 md:row-span-1 bg-primary text-on-primary rounded-3xl p-8 flex flex-col justify-between hover:scale-[1.01] transition-all">
+<div>
+<span class="material-symbols-outlined text-4xl mb-4">content_paste_search</span>
+<h3 class="font-title-md mb-2">Plagiarism Checker</h3>
+<p class="font-body-sm opacity-80">Scan against billions of web pages and academic databases to ensure absolute originality.</p>
+</div>
+<button class="mt-8 text-on-primary font-label-md flex items-center gap-2">Explore Scanner <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<!-- AI-Risk Analysis -->
+<div class="md:col-span-4 md:row-span-1 bg-surface-container-high rounded-3xl p-8 flex flex-col border border-outline-variant">
+<span class="material-symbols-outlined text-error text-4xl mb-4">psychology</span>
+<h3 class="font-title-md text-on-background mb-2">AI-Risk Analysis</h3>
+<p class="font-body-sm text-on-surface-variant">Transparent probability scores to help you navigate the nuances of generative AI in academia.</p>
+</div>
+<!-- Citation & Readability & Reports -->
+<div class="md:col-span-8 md:row-span-1 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white border border-outline-variant rounded-3xl p-6 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary mb-3">format_quote</span>
+<h4 class="font-label-md text-on-background mb-1">Citation Helper</h4>
+<p class="text-body-sm text-on-surface-variant">Auto-format APA, MLA, and Chicago style references.</p>
+</div>
+<div class="bg-white border border-outline-variant rounded-3xl p-6 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-secondary mb-3">speed</span>
+<h4 class="font-label-md text-on-background mb-1">Readability Checker</h4>
+<p class="text-body-sm text-on-surface-variant">Complexity scores to ensure your message is clear.</p>
+</div>
+<div class="bg-white border border-outline-variant rounded-3xl p-6 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-tertiary mb-3">description</span>
+<h4 class="font-label-md text-on-background mb-1">Exportable Reports</h4>
+<p class="text-body-sm text-on-surface-variant">Download detailed PDF summaries of your analysis.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works (Steps) -->
+<section class="py-24 bg-surface-container-low" id="how-it-works">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Refine your work in seconds</h2>
+<p class="font-body-lg text-on-surface-variant">A simple 4-step process to writing excellence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<!-- Connectors for desktop -->
+<div class="hidden md:block absolute top-12 left-1/4 right-1/4 h-px bg-outline-variant border-t border-dashed"></div>
+<!-- Step 1 -->
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                        1
+                    </div>
+<h3 class="font-title-md text-on-background mb-2">Paste</h3>
+<p class="text-body-sm text-on-surface-variant">Input your text or upload a document directly into the editor.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                        2
+                    </div>
+<h3 class="font-title-md text-on-background mb-2">Analyse</h3>
+<p class="text-body-sm text-on-surface-variant">Our AI engine scans for improvements, plagiarism, and AI-risk markers.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                        3
+                    </div>
+<h3 class="font-title-md text-on-background mb-2">Review</h3>
+<p class="text-body-sm text-on-surface-variant">Go through contextual suggestions and expert feedback in the side panel.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative flex flex-col items-center text-center group">
+<div class="w-16 h-16 rounded-full bg-white border border-outline-variant flex items-center justify-center text-primary font-bold text-xl mb-6 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                        4
+                    </div>
+<h3 class="font-title-md text-on-background mb-2">Export</h3>
+<p class="text-body-sm text-on-surface-variant">Download your refined document or a full transparency report.</p>
+</div>
+</div>
+<!-- Trust Banner -->
+<div class="mt-20 bg-white p-6 rounded-2xl border border-outline-variant flex items-center justify-center gap-4 text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-primary">info</span>
+<p>AI detection is probabilistic and should be reviewed responsibly. We advocate for human-in-the-loop writing.</p>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-24 bg-white" id="pricing">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Flexible plans for every stage</h2>
+<p class="font-body-lg text-on-surface-variant">Start for free, upgrade as your requirements grow.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Free -->
+<div class="p-8 rounded-3xl border border-outline-variant bg-white flex flex-col hover:shadow-lg transition-all">
+<h3 class="font-title-md text-on-background mb-1">Free</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Explore the basics</p>
+<div class="mb-8">
+<span class="text-4xl font-bold">$0</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> 1,000 words/scan</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Basic clarity checks</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> 3 AI-risk scans/day</li>
+</ul>
+<button class="w-full py-3 rounded-xl border border-outline font-label-md text-primary hover:bg-surface-container-low transition-colors">Current Plan</button>
+</div>
+<!-- Student -->
+<div class="p-8 rounded-3xl border border-outline-variant bg-white flex flex-col hover:shadow-lg transition-all relative">
+<span class="absolute -top-3 right-8 bg-secondary-container text-on-secondary-fixed-variant px-3 py-1 rounded-full text-label-sm">Popular</span>
+<h3 class="font-title-md text-on-background mb-1">Student</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Perfect for essays</p>
+<div class="mb-8">
+<span class="text-4xl font-bold">$9</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> 10,000 words/scan</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Full citation support</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Plagiarism scanner</li>
+</ul>
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90 transition-all">Get Student</button>
+</div>
+<!-- Pro -->
+<div class="p-8 rounded-3xl border-2 border-primary bg-white flex flex-col shadow-xl scale-105 z-10">
+<h3 class="font-title-md text-on-background mb-1">Pro</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">For professionals</p>
+<div class="mb-8">
+<span class="text-4xl font-bold">$19</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Unlimited words</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Advanced AI-Risk insights</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Priority processing</li>
+</ul>
+<button class="w-full py-3 rounded-xl bg-primary text-on-primary font-label-md hover:opacity-90 transition-all">Get Pro</button>
+</div>
+<!-- Team -->
+<div class="p-8 rounded-3xl border border-outline-variant bg-white flex flex-col hover:shadow-lg transition-all">
+<h3 class="font-title-md text-on-background mb-1">Team</h3>
+<p class="text-body-sm text-on-surface-variant mb-6">Academic institutions</p>
+<div class="mb-8">
+<span class="text-4xl font-bold">$49</span>
+<span class="text-on-surface-variant">/mo</span>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Multi-user dashboard</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> API access</li>
+<li class="flex items-center gap-2 text-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-primary text-lg">check</span> Custom ethical policies</li>
+</ul>
+<button class="w-full py-3 rounded-xl border border-outline font-label-md text-primary hover:bg-surface-container-low transition-colors">Contact Sales</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer from Shared Components -->
+<footer class="w-full py-12 px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-highest border-t border-outline-variant">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-label-md text-on-surface font-bold">WriteWise AI</span>
+<p class="font-body-sm text-on-surface-variant text-center md:text-left">© 2024 WriteWise AI. Academic Integrity Guaranteed.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Ethical AI Policy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact</a>
+</div>
+</footer>
+<!-- Interactive Atmospheric Elements -->
+<script>
+        // Subtle parallax or interaction logic could go here
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            // Background effect logic
+        });
+    </script>
+</body></html>

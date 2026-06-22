@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings | WriteWise AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#0f2a90",
+                    "on-background": "#1a1b21",
+                    "surface-dim": "#dad9e2",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#00722f",
+                    "primary-fixed-dim": "#b9c3ff",
+                    "on-primary-fixed-variant": "#263da0",
+                    "inverse-surface": "#2f3037",
+                    "on-primary-fixed": "#001258",
+                    "on-primary-container": "#afbbff",
+                    "outline-variant": "#c5c5d4",
+                    "tertiary-container": "#833600",
+                    "inverse-primary": "#b9c3ff",
+                    "secondary-fixed-dim": "#6ddd81",
+                    "surface-tint": "#4156b9",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1ea",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "tertiary": "#5f2500",
+                    "surface-container-low": "#f4f2fc",
+                    "surface-container-high": "#e9e7f0",
+                    "primary-container": "#2e44a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#454652",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "surface-container": "#efedf6",
+                    "background": "#fbf8ff",
+                    "secondary-container": "#86f898",
+                    "on-secondary-fixed": "#002108",
+                    "on-tertiary-container": "#ffab7f",
+                    "error": "#ba1a1a",
+                    "secondary": "#006e2c",
+                    "outline": "#757684",
+                    "on-tertiary-fixed": "#341100",
+                    "surface": "#fbf8ff",
+                    "primary-fixed": "#dee1ff",
+                    "surface-bright": "#fbf8ff",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "on-secondary-fixed-variant": "#005320",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1eff9",
+                    "tertiary-fixed": "#ffdbcb",
+                    "secondary-fixed": "#89fa9b",
+                    "on-surface": "#1a1b21",
+                    "surface-variant": "#e3e1ea"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "24px",
+                    "panel-width": "360px",
+                    "base": "4px",
+                    "sidebar-width": "280px",
+                    "container-max": "1440px",
+                    "margin-desktop": "32px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "title-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "14px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .tonal-elevation-1 {
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 42, 144, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- Sidebar Navigation (JSON Component: SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 z-40 bg-surface-container-low border-r border-outline-variant w-sidebar-width transition-all duration-200 ease-in-out shadow-sm">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h1 class="font-title-md text-title-md font-extrabold text-primary">WriteWise AI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Empathetic Expert</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active state mapping: Settings is active -->
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>My Documents</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Analysis</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">content_paste_search</span>
+<span>Plagiarism Check</span>
+</a>
+<a class="flex items-center gap-3 bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-2 space-y-1">
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-sidebar-width min-h-screen p-margin-desktop bg-background">
+<header class="mb-10 max-w-4xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Account Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Manage your professional workspace preferences and security.</p>
+</header>
+<div class="max-w-4xl mx-auto space-y-gutter">
+<!-- Profile Section -->
+<section class="tonal-elevation-1 rounded-xl p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-title-md text-title-md text-on-surface">Profile</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Update your personal identification details.</p>
+</div>
+<button class="bg-primary text-white px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Save Changes</button>
+</div>
+<div class="flex items-start gap-8">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a diverse young academic professional, soft natural studio lighting, clean minimalist grey background, wearing a smart casual blazer, modern corporate photography style, high detail skin textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA99IINNb_MltZTdnuMhZZ4aAMLKhauqa5i8SOn5KbBk_uLedRMqQKlKJJDjLBKM-DRe05SFctI6-2xPgC3Siz3jMSjsH1SIom6Q3xE44ngoX9oE9RDHEhATi10PeGUdD5OPINEM9NxgIKqSrPadvrulhxUpTfuyMiNMX6qjE9mClOu0ad5ff59tcWGW7Y0li6d6OD1nKUSO-dwy0-4Ue6khJsFuc6pSHIkdgfoYW-B8lyoJzdqDeoRSxlCDXVgrJd9cdK39R4t4Ey5"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-surface tonal-elevation-1 p-1 rounded-full text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Full Name</label>
+<input class="w-full rounded-lg border-outline-variant bg-white focus:border-primary focus:ring-1 focus:ring-primary py-2.5 font-body-md text-body-md" type="text" value="Dr. Julian Vane"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Email Address</label>
+<input class="w-full rounded-lg border-outline-variant bg-white focus:border-primary focus:ring-1 focus:ring-primary py-2.5 font-body-md text-body-md" type="email" value="j.vane@university.edu"/>
+</div>
+<div class="space-y-2 col-span-2">
+<label class="font-label-md text-label-md text-on-surface-variant block">Academic Institution</label>
+<input class="w-full rounded-lg border-outline-variant bg-white focus:border-primary focus:ring-1 focus:ring-primary py-2.5 font-body-md text-body-md" type="text" value="Institute of Applied Ethics"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription Section -->
+<section class="tonal-elevation-1 rounded-xl p-8 relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary-container px-6 py-2 rounded-bl-xl">
+<span class="font-label-sm text-label-sm text-on-secondary-container">Active Subscription</span>
+</div>
+<div class="mb-8">
+<h3 class="font-title-md text-title-md text-on-surface">Subscription</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage your plan and billing cycles.</p>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="p-6 rounded-xl border-2 border-primary bg-primary/5 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="font-title-md text-title-md text-primary">Pro Plan</h4>
+<p class="font-label-sm text-label-sm text-primary opacity-80">$19.99 / Month</p>
+</div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<ul class="space-y-3 mb-6 flex-1">
+<li class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                                Unlimited AI Documents
+                            </li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                                Priority Academic Support
+                            </li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">check_circle</span>
+                                API Access (Beta)
+                            </li>
+</ul>
+<button class="w-full py-2.5 border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary hover:text-white transition-all">Update Billing</button>
+</div>
+<div class="p-6 rounded-xl border border-outline-variant bg-surface flex flex-col opacity-60">
+<div class="mb-4">
+<h4 class="font-title-md text-title-md text-on-surface">Student Tier</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">$4.99 / Month</p>
+</div>
+<ul class="space-y-3 mb-6 flex-1">
+<li class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">circle</span>
+                                10 Documents / Month
+                            </li>
+<li class="flex items-center gap-2 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">circle</span>
+                                Basic Grammar Engine
+                            </li>
+</ul>
+<button class="w-full py-2.5 bg-surface-container-high text-on-surface rounded-lg font-label-md text-label-md cursor-not-allowed">Current Plan</button>
+</div>
+</div>
+</section>
+<!-- API Usage & Data Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- API Usage -->
+<section class="tonal-elevation-1 rounded-xl p-8 md:col-span-2">
+<div class="mb-6">
+<h3 class="font-title-md text-title-md text-on-surface">API Usage</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Monitor your token consumption and keys.</p>
+</div>
+<div class="space-y-6">
+<div class="bg-surface-container-low rounded-lg p-4 flex items-center justify-between">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Active API Key</p>
+<p class="font-body-md text-body-md font-mono mt-1 text-primary">sk_live_••••••••••••3a9b</p>
+</div>
+<button class="text-primary hover:underline font-label-md text-label-md">Rotate Key</button>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center font-label-md text-label-md">
+<span class="text-on-surface-variant">Tokens Used (This Month)</span>
+<span class="text-on-surface font-bold">128,400 / 250,000</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 51%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Retention -->
+<section class="tonal-elevation-1 rounded-xl p-8 flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Data Retention</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Set your auto-purge interval.</p>
+<div class="mt-auto space-y-4">
+<select class="w-full rounded-lg border-outline-variant bg-white font-body-md text-body-md py-2.5">
+<option>Never Purge</option>
+<option>30 Days</option>
+<option>90 Days</option>
+<option selected="">1 Year</option>
+</select>
+<p class="font-label-sm text-label-sm text-on-surface-variant italic">Next purge: Oct 12, 2024</p>
+</div>
+</section>
+</div>
+<!-- Privacy Section -->
+<section class="tonal-elevation-1 rounded-xl p-8">
+<div class="mb-6">
+<h3 class="font-title-md text-title-md text-on-surface">Privacy &amp; Ethics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Control how your data contributes to model refinement.</p>
+</div>
+<div class="space-y-4">
+<div class="flex items-start justify-between p-4 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="pr-8">
+<h4 class="font-label-md text-label-md text-on-surface">Ethical AI Training</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Allow WriteWise to use anonymized document snippets to improve the "Empathetic Expert" tone engine.</p>
+</div>
+<div class="flex items-center h-6">
+<input checked="" class="h-5 w-10 rounded-full border-outline-variant bg-surface-container-high text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-start justify-between p-4 rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="pr-8">
+<h4 class="font-label-md text-label-md text-on-surface">Third-party Academic Verification</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Automatically send document hashes to participating university integrity databases.</p>
+</div>
+<div class="flex items-center h-6">
+<input class="h-5 w-10 rounded-full border-outline-variant bg-surface-container-high text-primary focus:ring-primary cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Danger Zone -->
+<section class="rounded-xl p-8 border border-error/20 bg-error-container/5">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-title-md text-title-md text-error">Danger Zone</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Once you delete your account, there is no going back. Please be certain.</p>
+</div>
+<button class="bg-white border border-error text-error px-6 py-2.5 rounded-lg font-label-md text-label-md hover:bg-error hover:text-white transition-all">Delete Account</button>
+</div>
+</section>
+</div>
+<!-- Footer (JSON Component: Footer) -->
+<footer class="mt-20 border-t border-outline-variant pt-12 pb-8 w-full">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md font-bold text-on-surface">WriteWise AI</span>
+<span class="text-on-surface-variant opacity-40 font-body-sm text-body-sm">|</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 WriteWise AI. Academic Integrity Guaranteed.</span>
+</div>
+<div class="flex gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Ethical AI Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button (SUPPRESSED per "Contextual FAB Suppression" rule for Settings screen) -->
+<script>
+        // Micro-interaction for Progress Bar
+        window.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.querySelector('.bg-primary.rounded-full');
+            if (progressBar) {
+                progressBar.style.width = '0%';
+                setTimeout(() => {
+                    progressBar.style.width = '51%';
+                }, 400);
+            }
+        });
+
+        // Simple Toggle Behavior Simulation
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if(this.checked) {
+                    console.log("Setting Enabled");
+                } else {
+                    console.log("Setting Disabled");
+                }
+            });
+        });
+    </script>
+</body></html>
