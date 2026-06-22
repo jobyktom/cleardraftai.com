@@ -1,1 +1,1 @@
-import { AppShell } from "@/components/app-shell"; import { Editor } from "@/components/editor"; export default function Page(){return <AppShell><main className="content"><Editor/></main></AppShell>}
+import { AppShell } from "@/components/app-shell"; import { Editor } from "@/components/editor"; import { requireUser } from "@/lib/supabase/auth"; export default async function Page(){await requireUser();return <AppShell><main className="content"><Editor/></main></AppShell>}
